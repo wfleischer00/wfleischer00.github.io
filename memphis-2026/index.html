@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Christmas — Memphis &amp; Tupelo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Barlow:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --paper:#f4f1ea; --card:#ffffff; --ink:#16203a; --ink-soft:#5d6476;
+    --line:#e0dacd; --neon:#c1272d; --neon-soft:#f9e3e2;
+    --blue:#1f3f86; --blue-soft:#e3e9f6; --brass:#b8902c; --brass-soft:#f6eed8;
+    --river:#2a6f77; --river-soft:#e0eff0; --holly:#2f6b3f; --holly-soft:#e3f0e6; --rule:#ece6da;
+  }
+  *{box-sizing:border-box;}
+  html{background:var(--paper);}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 18px 56px;}
+  header{text-align:center;margin-bottom:26px;}
+  .crest{margin:0 auto 10px;width:124px;}
+  .kicker{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--neon);font-weight:600;}
+  h1{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:clamp(40px,7vw,58px);
+    margin:8px 0 4px;letter-spacing:.01em;color:var(--blue);text-wrap:balance;}
+  .sub{font-style:italic;color:var(--ink-soft);font-size:16.5px;text-wrap:balance;}
+  .meta{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .chip{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:999px;padding:5px 13px 4px;color:var(--ink-soft);}
+  .chip b{color:var(--ink);font-weight:600;}
+  .nav{margin-top:16px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+    font-family:Barlow,Helvetica,Arial,sans-serif;font-size:14px;}
+  .nav a{text-decoration:none;color:var(--blue);padding:6px 14px 5px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);}
+  .nav a.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .nav a:hover{border-color:var(--blue);}
+  .wxbar{background:var(--blue-soft);border:1px solid #c8d3ea;border-radius:10px;
+    padding:13px 16px;font-size:14.5px;color:#22386a;margin-bottom:22px;}
+  .wxbar b{color:var(--ink);}
+  .alert{background:var(--neon-soft);border:1px solid #efc4c2;border-radius:10px;padding:13px 16px;
+    font-size:14.5px;color:#7a1c20;margin-bottom:22px;}
+  .alert b{color:#5c1013;}
+  .glance{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;margin-bottom:22px;}
+  .glance h2{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:21px;margin:0 0 6px;color:var(--blue);}
+  .grow{display:flex;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line);font-size:14px;align-items:baseline;}
+  .grow:last-child{border-bottom:none;}
+  .grow .gd{flex:0 0 76px;font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:600;color:var(--neon);letter-spacing:.06em;text-transform:uppercase;}
+  .grow .gp{flex:1;}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px 12px;margin-bottom:18px;box-shadow:0 2px 10px rgba(22,32,58,.05);}
+  .day.memphis{border-top:4px solid var(--blue);}
+  .day.travel{border-top:4px solid var(--brass);}
+  .day.work{border-top:4px solid var(--river);}
+  .day.xmas{border-top:4px solid var(--neon);}
+  .day.todo{border-top:4px solid var(--holly);}
+  .dayhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    border-bottom:2px solid var(--rule);padding-bottom:9px;margin-bottom:4px;}
+  .date{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--neon);font-weight:600;}
+  .title{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:24px;color:var(--ink);}
+  .lodge{margin-left:auto;font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13px;color:var(--ink-soft);}
+  .sunico{width:15px;height:13px;vertical-align:-2px;}
+  .wxday{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13.5px;color:var(--blue);
+    padding:7px 0 4px;border-bottom:1px dotted var(--line);}
+  .fixed{font-size:14px;color:var(--ink-soft);font-style:italic;padding:9px 0 3px;border-bottom:1px dotted var(--line);}
+  .stop{display:flex;gap:14px;padding:11px 0;border-bottom:1px dotted var(--line);}
+  .stop:last-child{border-bottom:none;}
+  .when{flex:0 0 92px;font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13.5px;font-weight:600;
+    color:var(--blue);padding-top:2px;font-variant-numeric:tabular-nums;}
+  .what{flex:1;min-width:0;}
+  .name{font-weight:700;font-size:15.5px;}
+  .tag{display:inline-block;margin-left:7px;font-family:Barlow,Helvetica,Arial,sans-serif;font-size:11px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 7px 1px;vertical-align:1px;}
+  .t-flight{background:var(--brass-soft);color:#7d5f15;}
+  .t-see{background:var(--blue-soft);color:var(--blue);}
+  .t-work{background:var(--river-soft);color:var(--river);}
+  .t-eat{background:var(--neon-soft);color:var(--neon);}
+  .t-relax{background:#eeebe4;color:#6f6450;}
+  .t-todo{background:#fff1d6;color:#94650c;}
+  .t-book{background:var(--holly-soft);color:var(--holly);}
+  .note{font-size:13.5px;color:var(--ink-soft);margin-top:3px;}
+  .dir{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13px;margin-left:8px;color:var(--neon);
+    text-decoration:none;white-space:nowrap;}
+  .dir:hover{text-decoration:underline;}
+  .leg{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);
+    padding:4px 0 4px 106px;}
+  .day.past{opacity:.55;}
+  .day.past .title,.day.past .date,.day.past .lodge{text-decoration:line-through;}
+  .day.today{box-shadow:0 0 0 2px var(--neon),0 6px 18px rgba(193,39,45,.12);}
+  .day.today .date{color:var(--brass);}
+  .bookend{text-align:center;font-style:italic;color:var(--ink-soft);margin:26px 0 8px;font-size:15px;}
+  .evt{color:var(--neon);}
+  footer{margin-top:26px;text-align:center;font-size:12.5px;color:var(--ink-soft);font-style:italic;}
+  footer a{color:var(--blue);}
+  @media(max-width:520px){.stop{flex-direction:column;gap:2px;}.when{flex:none;}.leg{padding-left:0;}.lodge{margin-left:0;flex-basis:100%;}.grow .gd{flex-basis:64px;}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="ico-sunrise" viewBox="0 0 20 17">
+      <line x1="1" y1="13.5" x2="19" y2="13.5" stroke="#1f3f86" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M4.5 13.5a5.5 5.5 0 0 1 11 0" fill="none" stroke="#b8902c" stroke-width="1.8"/>
+      <g stroke="#b8902c" stroke-width="1.4" stroke-linecap="round">
+        <line x1="13.25" y1="7.87" x2="14.25" y2="6.14"/><line x1="6.75" y1="7.87" x2="5.75" y2="6.14"/>
+        <line x1="15.63" y1="10.25" x2="17.36" y2="9.25"/><line x1="4.37" y1="10.25" x2="2.64" y2="9.25"/>
+        <line x1="10" y1="6.6" x2="10" y2="4.4"/>
+      </g>
+      <path d="M8.2 4.8 10 3l1.8 1.8" fill="none" stroke="#b8902c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-sunset" viewBox="0 0 20 17">
+      <line x1="1" y1="13.5" x2="19" y2="13.5" stroke="#1f3f86" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M4.5 13.5a5.5 5.5 0 0 1 11 0" fill="none" stroke="#b8902c" stroke-width="1.8"/>
+      <g stroke="#b8902c" stroke-width="1.4" stroke-linecap="round">
+        <line x1="13.25" y1="7.87" x2="14.25" y2="6.14"/><line x1="6.75" y1="7.87" x2="5.75" y2="6.14"/>
+        <line x1="15.63" y1="10.25" x2="17.36" y2="9.25"/><line x1="4.37" y1="10.25" x2="2.64" y2="9.25"/>
+        <line x1="10" y1="6.6" x2="10" y2="4.4"/>
+      </g>
+      <path d="M8.2 3.6 10 5.4l1.8-1.8" fill="none" stroke="#b8902c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs></svg>
+
+    <header>
+      <svg class="crest" viewBox="0 0 140 72" aria-hidden="true">
+        <!-- a Peabody mallard on the Mississippi, under a Christmas star -->
+        <path d="M70 4l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L70 18.3 64.1 22l1.7-6.7-5.3-4.4 6.9-.5z" fill="#b8902c"/>
+        <path d="M44 52c0-9 8-15 19-15h12c2-6 7-10 13-10 5 0 9 3 9 7 0 2-1 3-3 3l7 2-7 2c-1 4-4 7-8 9 3 1 6 3 7 6H50c-4 0-6-2-6-4z" fill="#1f3f86"/>
+        <path d="M84 34c2-4 5-6 8-6 4 0 6 2 6 5" fill="none" stroke="#2f6b3f" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="91" cy="33" r="1.6" fill="#fff"/>
+        <path d="M58 44c6-3 14-3 20 1" fill="none" stroke="#c1272d" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M10 62c8-4 16 4 24 0s16 4 24 0 16 4 24 0 16 4 24 0 16 4 24 0" fill="none" stroke="#2a6f77" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18 69c8-4 16 4 24 0s16 4 24 0 16 4 24 0 16 4 24 0" fill="none" stroke="#2a6f77" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <div class="kicker">Memphis, Tennessee &middot; Tupelo, Mississippi</div>
+      <h1>Blue Christmas</h1>
+      <div class="sub">Three nights at the Peabody with Graceland at Christmas, then Elvis's hometown for William's locums and the holiday</div>
+      <div class="meta"><span class="chip"><b>Dec 20 – 28, 2026</b>&nbsp;· 8 nights</span><span class="chip"><b>The Peabody</b> · 3 nights</span><span class="chip"><b>Hotel Tupelo</b> · 5 nights</span><span class="chip"><b>Planning</b> · nothing booked yet</span></div>
+      <nav class="nav"><a href="../" title="All trips">⌂ Trips</a><a href="index.html" class="active">Itinerary</a><a href="budget.html">Budget</a></nav>
+    </header>
+
+  <div class="wxbar"><b>Late December in the Mid-South:</b> days in the low 50s, nights near freezing, and a fair chance of a grey, rainy day; a hard freeze or a dusting of ice is possible. Bring a warm coat for the duck march and the evening lights. <b>Getting around:</b> a rental car from Memphis airport for the whole trip; the Peabody has valet parking, and downtown Memphis's sights are minutes apart. Each day's chip refreshes itself with a live forecast once the trip is 16 days out.</div>
+
+  <div class="glance">
+    <h2>At a glance</h2>
+    <div class="grow"><span class="gd">Sun 20</span><span class="gp">Fly DFW → Memphis, the Civil Rights Museum, the 5 PM duck march, dinner at Chez Philippe <span class="tag t-todo">book</span></span></div>
+    <div class="grow"><span class="gd">Mon 21</span><span class="gp">Christmas at Graceland, the Memphis Art Museum, Folk's Folly, the Mighty Lights on the river <span class="tag t-todo">book</span></span></div>
+    <div class="grow"><span class="gd">Tue 22</span><span class="gp">Sun Studio and Stax, the Feathers Spa, Holiday Wonders at the Botanic Garden, Andrew Michael <span class="tag t-todo">book</span></span></div>
+    <div class="grow"><span class="gd">Wed 23</span><span class="gp">Check out 10:45, drive to Tupelo, William's orientation at 1:00, Woody's at 6:30 <span class="tag t-todo">book</span></span></div>
+    <div class="grow"><span class="gd">Thu 24</span><span class="gp">William on call from 7 AM; Tupelo Hardware, the Birthplace, the Christmas trees, Christmas Eve dinner at the hotel <span class="tag t-todo">confirm</span></span></div>
+    <div class="grow"><span class="gd">Fri 25</span><span class="gp">Christmas Day, slow; Christmas dinner arranged in advance <span class="tag t-todo">arrange</span></span></div>
+    <div class="grow"><span class="gd">Sat 26</span><span class="gp">The Natchez Trace, then Park Heights at 6:30 <span class="tag t-todo">book</span></span></div>
+    <div class="grow"><span class="gd">Sun 27</span><span class="gp">The Birthplace (1–4), an easy last dinner</span></div>
+    <div class="grow"><span class="gd">Mon 28</span><span class="gp">Drive to MEM, the 11:59 nonstop home <span class="tag t-todo">book</span></span></div>
+  </div>
+
+  <div class="day travel">
+    <div class="dayhead"><span class="date" data-day="2026-12-20" data-tz="America/Chicago">Sun &middot; Dec 20</span><span class="title">Down to Memphis</span><span class="lodge">→ The Peabody</span></div>
+    <div class="wxday" data-date="2026-12-20" data-lat="35.1424" data-lon="-90.0516">⛅ <b>Typical late December</b> · 52°F · low 35°F · <svg class="sunico" aria-label="sunrise"><use href="#ico-sunrise"/></svg> 7:03 AM <svg class="sunico" aria-label="sunset"><use href="#ico-sunset"/></svg> 4:53 PM</div>
+    <div class="stop"><div class="when">6:30 AM</div><div class="what"><span class="name">Alto to DFW, then the Centurion Lounge</span><a class="dir" href="https://maps.apple.com/?daddr=DFW%20Airport%20Terminal%20D&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-relax">ride</span><div class="note">Three hours ahead, as usual: breakfast in the Centurion Lounge, Terminal D near D12. Memphis flights usually leave from Terminal C, so check the gate and allow time for the Skylink.</div></div></div>
+    <div class="stop"><div class="when">9:30 AM</div><div class="what"><span class="name">American nonstop DFW → Memphis (MEM)</span><span class="tag t-todo">to book</span><div class="note">Lands 11:08 AM, about an hour and a half. This is the mainline jet of the morning, with a first-class cabin; the 7:19 and 12:42 are regional jets. Pack the bags for the whole week: there's no return to Dallas until Monday the 28th.</div></div></div>
+    <div class="stop"><div class="when">11:30 AM</div><div class="what"><span class="name">Pick up the rental car</span><span class="tag t-todo">to book</span><div class="note">Keep it for all eight days and return it at MEM on the 28th. A midsize SUV is comfortable for two weeks' worth of bags and the I-22 drive.</div></div></div>
+    <div class="leg">MEM → the Peabody · about 11 miles · 20 min</div>
+    <div class="stop"><div class="when">12:00 PM</div><div class="what"><span class="name">Drop the bags at the Peabody, lunch in the lobby</span><a class="dir" href="https://maps.apple.com/?daddr=The%20Peabody%20Memphis%2C%20149%20Union%20Ave%2C%20Memphis%2C%20TN&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-todo">to book</span><div class="note">149 Union Ave, Memphis's grand hotel since 1869, with the marble fountain in the Grand Lobby where the ducks spend the day. Ask for early check-in when booking. Valet the car.</div></div></div>
+    <div class="stop"><div class="when">1:30 PM</div><div class="what"><span class="name">National Civil Rights Museum at the Lorraine Motel</span><a class="dir" href="https://maps.apple.com/?daddr=National%20Civil%20Rights%20Museum%2C%20450%20Mulberry%20St%2C%20Memphis%2C%20TN&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><a class="dir" href="https://www.civilrightsmuseum.org/" target="_blank" rel="noopener">🎟 Tickets</a><span class="tag t-see">$25 each</span><div class="note">Built around the motel where Dr. King was killed, with Room 306 preserved. Allow about three hours. It's closed on Tuesdays, so today or Monday are the only chances; today keeps Monday free for Graceland. Last entry 4:15; leave by 4:40 for the duck march, five minutes away.</div></div></div>
+    <div class="stop"><div class="when">5:00 PM</div><div class="what"><span class="name">The Peabody duck march</span><span class="tag t-see">free</span><div class="note">The Duckmaster leads the mallards down the red carpet from the fountain to the elevator and up to their rooftop Duck Palace. Get a spot along the carpet by about 4:30; the 11:00 AM march on Monday is the other chance.</div></div></div>
+    <div class="stop"><div class="when">6:30 PM</div><div class="what"><span class="name">Dinner at Chez Philippe</span><a class="dir" href="https://www.peabodymemphis.com/chez-philippe/" target="_blank" rel="noopener">🍽 Reserve</a><span class="tag t-eat">to book</span><div class="note">The Peabody's French dining room, downstairs from the room, with a seasonal menu that changes daily. Dinner runs Thursday to Sunday only, so tonight is the one night of the stay it's open. Reserve through its page or 901-529-4000.</div></div></div>
+  </div>
+
+  <div class="day memphis">
+    <div class="dayhead"><span class="date" data-day="2026-12-21" data-tz="America/Chicago">Mon &middot; Dec 21</span><span class="title">Christmas at Graceland</span><span class="lodge">The Peabody</span></div>
+    <div class="wxday" data-date="2026-12-21" data-lat="35.1424" data-lon="-90.0516">⛅ <b>Typical late December</b> · 52°F · low 35°F · <svg class="sunico" aria-label="sunrise"><use href="#ico-sunrise"/></svg> 7:03 AM <svg class="sunico" aria-label="sunset"><use href="#ico-sunset"/></svg> 4:54 PM — the shortest day</div>
+    <div class="stop"><div class="when">9:00 AM</div><div class="what"><span class="name">Graceland, dressed for Christmas</span><a class="dir" href="https://maps.apple.com/?daddr=Graceland%2C%203764%20Elvis%20Presley%20Blvd%2C%20Memphis%2C%20TN&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><a class="dir" href="https://www.graceland.com/holidays" target="_blank" rel="noopener">🎟 Tickets</a><span class="tag t-todo">to book</span><div class="note">About 20 minutes south. Graceland's Christmas decorations, the blue lights along the drive and the Nativity on the lawn, stay up through the season, and the daytime Christmas tours run until Dec 23. The <b>Ultimate VIP</b> tour ($240 each) gives a guided mansion tour, the Elvis Presley's Memphis complex, both of his planes, and a VIP lounge lunch; the <b>Elvis Experience</b> ($85) is the self-guided version. Allow the morning and lunch there. Opens at 9.</div></div></div>
+    <div class="leg">Graceland → downtown · about 10 miles · 20 min</div>
+    <div class="stop"><div class="when">2:30 PM</div><div class="what"><span class="name">Memphis Art Museum, or rest at the hotel</span><a class="dir" href="https://maps.apple.com/?daddr=Memphis%20Art%20Museum%2C%2055%20S%20Front%20St%2C%20Memphis%2C%20TN&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-see">open Mon</span><div class="note">The Brooks's new building on the bluff, 55 S Front St, with views over the river. Open 10–5 today, but closed Tuesday and Wednesday, so today is the day.</div></div></div>
+    <div class="stop"><div class="when">6:30 PM</div><div class="what"><span class="name">Dinner at Folk's Folly</span><a class="dir" href="https://www.folksfolly.com/" target="_blank" rel="noopener">🍽 Reserve</a><span class="tag t-eat">to book</span><div class="note">Memphis's classic prime steakhouse, 551 S Mendenhall Rd, about 20 minutes east. Most of the city's best kitchens are closed on Mondays; this one isn't. OpenTable through its site.</div></div></div>
+    <div class="stop"><div class="when">8:30 PM</div><div class="what"><span class="name">The Mighty Lights on the river</span><a class="dir" href="https://maps.apple.com/?daddr=Tom%20Lee%20Park%2C%20Memphis%2C%20TN&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-see">free</span><div class="note">The Hernando de Soto and Big River Crossing bridges run a light show set to music after dark, on the hour. Watch from Tom Lee Park, a few minutes' walk from the Peabody, on the way back to the hotel.</div></div></div>
+  </div>
+
+  <div class="day memphis">
+    <div class="dayhead"><span class="date" data-day="2026-12-22" data-tz="America/Chicago">Tue &middot; Dec 22</span><span class="title">Soul and Rock 'n' Roll</span><span class="lodge">The Peabody</span></div>
+    <div class="wxday" data-date="2026-12-22" data-lat="35.1424" data-lon="-90.0516">⛅ <b>Typical late December</b> · 52°F · low 35°F · <svg class="sunico" aria-label="sunrise"><use href="#ico-sunrise"/></svg> 7:04 AM <svg class="sunico" aria-label="sunset"><use href="#ico-sunset"/></svg> 4:54 PM</div>
+    <div class="stop"><div class="when">10:30 AM</div><div class="what"><span class="name">Sun Studio</span><a class="dir" href="https://maps.apple.com/?daddr=Sun%20Studio%2C%20706%20Union%20Ave%2C%20Memphis%2C%20TN&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><a class="dir" href="https://www.sunstudio.com/" target="_blank" rel="noopener">🎟 Info</a><span class="tag t-see">$20 each</span><div class="note">Where Elvis cut his first record in 1953. Tours run on the half hour from 10:30, about an hour, first come first served. A five-minute drive up Union Avenue.</div></div></div>
+    <div class="stop"><div class="when">12:30 PM</div><div class="what"><span class="name">Stax Museum of American Soul Music</span><a class="dir" href="https://maps.apple.com/?daddr=Stax%20Museum%20of%20American%20Soul%20Music%2C%20926%20E%20McLemore%20Ave%2C%20Memphis%2C%20TN&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><a class="dir" href="https://staxmuseum.org/" target="_blank" rel="noopener">🎟 Info</a><span class="tag t-see">$20 each</span><div class="note">Otis Redding, Isaac Hayes and Booker T., on the site of the original studio. Open Tue–Sun 10–5 (closed Mondays). Allow two hours, with lunch on the way.</div></div></div>
+    <div class="stop"><div class="when">3:00 PM</div><div class="what"><span class="name">The Feathers Spa at the Peabody</span><span class="tag t-relax">optional</span><div class="note">A massage before the evening out; book it with the room.</div></div></div>
+    <div class="stop"><div class="when">5:15 PM</div><div class="what"><span class="name">Holiday Wonders at Memphis Botanic Garden</span><a class="dir" href="https://maps.apple.com/?daddr=Memphis%20Botanic%20Garden%2C%20750%20Cherry%20Rd%2C%20Memphis%2C%20TN&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><a class="dir" href="https://membg.org/wonders" target="_blank" rel="noopener">🎟 Tickets</a><span class="tag t-todo">$17 each ahead</span><div class="note">The garden lit for the season, Dec 10–23, about 20 minutes east. An hour among the lights, then on to dinner nearby.</div></div></div>
+    <div class="stop"><div class="when">6:45 PM</div><div class="what"><span class="name">Dinner at Andrew Michael Italian Kitchen</span><a class="dir" href="https://resy.com/cities/mem/andrew-michael-italian-kitchen" target="_blank" rel="noopener">🍽 Reserve</a><span class="tag t-eat">to book</span><div class="note">Michelin Recommended, and the best-loved kitchen in the city: handmade pasta and Southern-Italian cooking, 712 W Brookhaven Circle, about 10 minutes from the garden. Alternate: <b>Fawn</b>, new for 2026 and also Michelin Recommended (Tue–Thu, <a class="evt" href="https://www.opentable.com/r/fawn-reservations-memphis" target="_blank" rel="noopener">OpenTable</a>).</div></div></div>
+  </div>
+
+  <div class="day travel">
+    <div class="dayhead"><span class="date" data-day="2026-12-23" data-tz="America/Chicago">Wed &middot; Dec 23</span><span class="title">Down I-22 to Tupelo</span><span class="lodge">→ Hotel Tupelo</span></div>
+    <div class="wxday" data-date="2026-12-23" data-lat="34.2576" data-lon="-88.7034">⛅ <b>Typical late December</b> · 53°F · low 34°F · <svg class="sunico" aria-label="sunrise"><use href="#ico-sunrise"/></svg> 6:58 AM <svg class="sunico" aria-label="sunset"><use href="#ico-sunset"/></svg> 4:49 PM</div>
+    <div class="fixed">The one fixed time of the week: William's locums orientation at North Mississippi Medical Center at 1:00 PM. Everything this morning works back from it.</div>
+    <div class="stop"><div class="when">8:30 AM</div><div class="what"><span class="name">A last breakfast at the Peabody, then pack</span><span class="tag t-relax">slow</span><div class="note">Bags down and the car brought round by 10:30.</div></div></div>
+    <div class="stop"><div class="when">10:45 AM</div><div class="what"><span class="name">Check out and drive to Tupelo</span><a class="dir" href="https://maps.apple.com/?saddr=The%20Peabody%20Memphis&amp;daddr=North%20Mississippi%20Medical%20Center%2C%20830%20S%20Gloster%20St%2C%20Tupelo%2C%20MS&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-flight">110 mi · 1 h 45</span><div class="note">I-240 to I-269, then I-22 east (old US-78) almost all the way, exiting toward Gloster Street. It's the day before Christmas Eve, so the 10:45 start leaves half an hour in hand for traffic and a coffee stop. Pick up something for William to eat in the car: there's no lunch break before orientation.</div></div></div>
+    <div class="leg">Peabody → NMMC Tupelo · about 110 miles · 1 h 45 min</div>
+    <div class="stop"><div class="when">12:40 PM</div><div class="what"><span class="name">Drop William at North Mississippi Medical Center</span><a class="dir" href="https://maps.apple.com/?daddr=830%20S%20Gloster%20St%2C%20Tupelo%2C%20MS%2038801&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-work">orientation 1:00</span><div class="note">830 S Gloster St. Elissa keeps the car: the hotel is only about five minutes away, so pick-ups are easy all week.</div></div></div>
+    <div class="stop"><div class="when">1:15 PM</div><div class="what"><span class="name">Elissa checks in at Hotel Tupelo</span><a class="dir" href="https://maps.apple.com/?daddr=Hotel%20Tupelo%2C%20314%20E%20Main%20St%2C%20Tupelo%2C%20MS&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-todo">to book</span><div class="note">314 E Main St, on Fairpark downtown. Ask for early check-in when booking; if the suite isn't ready, leave the bags and have lunch at Jobos, the hotel's restaurant, or walk Main Street. The corner suites have a living room and bar, which matters for five nights over Christmas.</div></div></div>
+    <div class="stop"><div class="when">6:30 PM</div><div class="what"><span class="name">Dinner at Woody's Tupelo Steakhouse</span><a class="dir" href="https://www.opentable.com/woodys-tupelo-steakhouse" target="_blank" rel="noopener">🍽 Reserve</a><span class="tag t-eat">to book</span><div class="note">Tupelo's most-awarded steakhouse: Angus and Prime steaks, wild game and seafood, 619 N Gloster St, about 7 minutes from the hotel. OpenTable showed 6:30 open for two on Dec 2. It closes for the holiday from Christmas Eve, so tonight is the night for it. Park Heights (below) is the alternative and also had 6:30.</div></div></div>
+  </div>
+
+  <div class="day xmas">
+    <div class="dayhead"><span class="date" data-day="2026-12-24" data-tz="America/Chicago">Thu &middot; Dec 24</span><span class="title">Christmas Eve</span><span class="lodge">Hotel Tupelo</span></div>
+    <div class="wxday" data-date="2026-12-24" data-lat="34.2576" data-lon="-88.7034">⛅ <b>Typical late December</b> · 53°F · low 34°F · <svg class="sunico" aria-label="sunrise"><use href="#ico-sunrise"/></svg> 6:59 AM <svg class="sunico" aria-label="sunset"><use href="#ico-sunset"/></svg> 4:49 PM — Christmas Eve</div>
+    <div class="fixed">William's call starts at 7:00 AM. Plans for the evenings this week stay close to the hotel, five minutes from the hospital, so a page doesn't wreck dinner. Much of Tupelo closes early today and all of tomorrow.</div>
+    <div class="stop"><div class="when">7:00 AM</div><div class="what"><span class="name">William on call</span><span class="tag t-work">locums</span><div class="note">Hours and whether call is in-house are for the locums coordinator to confirm.</div></div></div>
+    <div class="stop"><div class="when">9:30 AM</div><div class="what"><span class="name">Elissa: Tupelo Hardware, where Elvis got his first guitar</span><a class="dir" href="https://maps.apple.com/?daddr=Tupelo%20Hardware%20Company%2C%20114%20W%20Main%20St%2C%20Tupelo%2C%20MS&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-see">morning</span><div class="note">114 W Main St, still a working hardware store since 1926. It opens about 9 and will likely close early on Christmas Eve, so go in the morning.</div></div></div>
+    <div class="stop"><div class="when">10:30 AM</div><div class="what"><span class="name">Elvis Presley Birthplace</span><a class="dir" href="https://maps.apple.com/?daddr=Elvis%20Presley%20Birthplace%2C%20306%20Elvis%20Presley%20Dr%2C%20Tupelo%2C%20MS&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><a class="dir" href="https://elvispresleybirthplace.com/" target="_blank" rel="noopener">🎟 Info</a><span class="tag t-see">hours to confirm</span><div class="note">The two-room house Vernon Presley built, the museum, and the little church Elvis grew up singing in. Normally Mon–Sat 9–4 and Sun 1–4; it's closed Christmas Day and Christmas Eve hours aren't posted, so call before going (or save it for Sunday afternoon). The grounds are open all day.</div></div></div>
+    <div class="stop"><div class="when">5:30 PM</div><div class="what"><span class="name">The Festival of Christmas Trees, Ballard Park</span><a class="dir" href="https://maps.apple.com/?daddr=Ballard%20Park%2C%20Tupelo%2C%20MS&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-see">after dark</span><div class="note">Decorated trees lit through the park, Nov 19 – Jan 4. A short drive from the hotel; go once William's off for the day.</div></div></div>
+    <div class="stop"><div class="when">6:30 PM</div><div class="what"><span class="name">Christmas Eve dinner at Jobos, in the hotel</span><span class="tag t-eat">confirm</span><div class="note">Park Heights and Woody's both have no tables tonight or tomorrow. Jobos, downstairs at Hotel Tupelo, is the likeliest dinner that's open, and staying in suits a call night. Ask the hotel about its Christmas Eve and Christmas Day menus when you book the suite.</div></div></div>
+  </div>
+
+  <div class="day xmas">
+    <div class="dayhead"><span class="date" data-day="2026-12-25" data-tz="America/Chicago">Fri &middot; Dec 25</span><span class="title">Christmas Day</span><span class="lodge">Hotel Tupelo</span></div>
+    <div class="wxday" data-date="2026-12-25" data-lat="34.2576" data-lon="-88.7034">⛅ <b>Typical late December</b> · 53°F · low 34°F · <svg class="sunico" aria-label="sunrise"><use href="#ico-sunrise"/></svg> 6:59 AM <svg class="sunico" aria-label="sunset"><use href="#ico-sunset"/></svg> 4:50 PM — Merry Christmas</div>
+    <div class="fixed">The Elvis Birthplace and the Natchez Trace visitor center are closed today. A slow Christmas morning in the suite, presents, and a walk around Fairpark.</div>
+    <div class="stop"><div class="when">Morning</div><div class="what"><span class="name">Christmas morning in the suite</span><span class="tag t-relax">slow</span><div class="note">Breakfast in the room or at Jobos. If William is free, a walk round Fairpark and down Main Street, lit for the season.</div></div></div>
+    <div class="stop"><div class="when">6:30 PM</div><div class="what"><span class="name">Christmas dinner</span><span class="tag t-todo">arrange by Dec 18</span><div class="note">First choice: the hotel's Christmas dinner at Jobos, if it serves one. Backup: order a Christmas dinner to pick up on Christmas Eve (Cracker Barrel's heat-and-serve holiday meals, about 24–72 hours' notice) and eat in the suite. Settle which by Friday the 18th.</div></div></div>
+  </div>
+
+  <div class="day work">
+    <div class="dayhead"><span class="date" data-day="2026-12-26" data-tz="America/Chicago">Sat &middot; Dec 26</span><span class="title">The Natchez Trace</span><span class="lodge">Hotel Tupelo</span></div>
+    <div class="wxday" data-date="2026-12-26" data-lat="34.2576" data-lon="-88.7034">⛅ <b>Typical late December</b> · 53°F · low 34°F · <svg class="sunico" aria-label="sunrise"><use href="#ico-sunrise"/></svg> 6:59 AM <svg class="sunico" aria-label="sunset"><use href="#ico-sunset"/></svg> 4:51 PM</div>
+    <div class="stop"><div class="when">10:00 AM</div><div class="what"><span class="name">Elissa: the Natchez Trace Parkway Visitor Center</span><a class="dir" href="https://maps.apple.com/?daddr=Natchez%20Trace%20Parkway%20Visitor%20Center%2C%20Tupelo%2C%20MS&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-see">9–4:30</span><div class="note">Milepost 266, the parkway's headquarters, about 10 minutes north. The film and exhibits on the old trail, then a short walk: the Old Trace and the Chickasaw Village site are both a few miles down the parkway.</div></div></div>
+    <div class="stop"><div class="when">1:00 PM</div><div class="what"><span class="name">Or: Tupelo Buffalo Park &amp; Zoo</span><a class="dir" href="https://maps.apple.com/?daddr=Tupelo%20Buffalo%20Park%20and%20Zoo%2C%202272%20N%20Coley%20Rd%2C%20Tupelo%2C%20MS&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-see">hours to confirm</span><div class="note">A bison herd on the prairie and a giraffe barn; winter hours about 10–4.</div></div></div>
+    <div class="stop"><div class="when">6:30 PM</div><div class="what"><span class="name">Dinner at Park Heights</span><a class="dir" href="https://www.opentable.com/park-heights" target="_blank" rel="noopener">🍽 Reserve</a><span class="tag t-eat">to book</span><div class="note">Tupelo's best-reviewed dining room, a block from the hotel at 335 E Main St: walk there. OpenTable showed 6:30 for two on Dec 2. Closed Sundays.</div></div></div>
+  </div>
+
+  <div class="day work">
+    <div class="dayhead"><span class="date" data-day="2026-12-27" data-tz="America/Chicago">Sun &middot; Dec 27</span><span class="title">The Birthplace</span><span class="lodge">Hotel Tupelo</span></div>
+    <div class="wxday" data-date="2026-12-27" data-lat="34.2576" data-lon="-88.7034">⛅ <b>Typical late December</b> · 53°F · low 34°F · <svg class="sunico" aria-label="sunrise"><use href="#ico-sunrise"/></svg> 7:00 AM <svg class="sunico" aria-label="sunset"><use href="#ico-sunset"/></svg> 4:51 PM</div>
+    <div class="stop"><div class="when">1:00 PM</div><div class="what"><span class="name">Elvis Presley Birthplace, if it waited</span><a class="dir" href="https://maps.apple.com/?daddr=Elvis%20Presley%20Birthplace%2C%20306%20Elvis%20Presley%20Dr%2C%20Tupelo%2C%20MS&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-see">Sun 1–4</span><div class="note">Sunday hours are 1:00–4:00. A fitting last stop after Graceland on Monday.</div></div></div>
+    <div class="stop"><div class="when">6:30 PM</div><div class="what"><span class="name">An easy last dinner</span><span class="tag t-eat">confirm</span><div class="note">Park Heights and Woody's are closed Sundays. Jobos in the hotel, or Neon Pig (1203 N Gloster) for its burgers and butcher-counter steaks, which closes early on Sundays. Pack tonight for the early start.</div></div></div>
+  </div>
+
+  <div class="day travel">
+    <div class="dayhead"><span class="date" data-day="2026-12-28" data-tz="America/Chicago">Mon &middot; Dec 28</span><span class="title">Home</span><span class="lodge">MEM → DFW</span></div>
+    <div class="wxday" data-date="2026-12-28" data-lat="34.2576" data-lon="-88.7034">⛅ <b>Typical late December</b> · 53°F · low 34°F · <svg class="sunico" aria-label="sunrise"><use href="#ico-sunrise"/></svg> 7:00 AM <svg class="sunico" aria-label="sunset"><use href="#ico-sunset"/></svg> 4:52 PM</div>
+    <div class="stop"><div class="when">8:15 AM</div><div class="what"><span class="name">Check out and drive back to Memphis airport</span><a class="dir" href="https://maps.apple.com/?saddr=Hotel%20Tupelo&amp;daddr=Memphis%20International%20Airport&amp;dirflg=d" target="_blank" rel="noopener">📍 Directions</a><span class="tag t-flight">100 mi · 1 h 35</span><div class="note">I-22 west to I-269 and the airport. Refill the tank near the airport and return the rental by about 10:00.</div></div></div>
+    <div class="leg">Hotel Tupelo → MEM · about 100 miles · 1 h 35 min</div>
+    <div class="stop"><div class="when">11:59 AM</div><div class="what"><span class="name">American nonstop Memphis → DFW</span><span class="tag t-todo">to book</span><div class="note">Lands 1:54 PM, a mainline jet with a first-class cabin. The other nonstops that day: 5:35 AM, 6:22 AM, 9:28 AM, 2:46 PM, 6:10 PM and 7:43 PM. Then Alto home.</div></div></div>
+  </div>
+
+  <div class="day todo">
+    <div class="dayhead"><span class="date">To do</span><span class="title">Before you go</span><span class="lodge">in date order</span></div>
+    <div class="stop"><div class="when">Now</div><div class="what"><span class="name">Book the flights and the rental car</span><div class="note">American 9:30 AM DFW → MEM on Sun Dec 20 and 11:59 AM MEM → DFW on Mon Dec 28. Google already shows Christmas-week fares as high. One car, picked up and returned at MEM.</div></div></div>
+    <div class="stop"><div class="when">Now</div><div class="what"><span class="name">Book the Peabody and Hotel Tupelo</span><div class="note">Peabody Dec 20–23 with early check-in; Hotel Tupelo Dec 23–28, a corner suite, and ask about Jobos's Christmas Eve and Christmas Day dinners at the same time.</div></div></div>
+    <div class="stop"><div class="when">Now</div><div class="what"><span class="name">Reserve the dinners</span><div class="note">Chez Philippe Sun 6:30 · Folk's Folly Mon 6:30 · Andrew Michael Tue 6:45 · Woody's Wed 6:30 · Park Heights Sat 6:30. Both Tupelo places showed those times open on Dec 2.</div></div></div>
+    <div class="stop"><div class="when">Now</div><div class="what"><span class="name">Graceland tickets for Monday morning</span><div class="note">Ultimate VIP, 9:00 AM entry. Holiday Wonders tickets for Tuesday at the same time ($17 ahead, $20 at the gate).</div></div></div>
+    <div class="stop"><div class="when">By Dec 18</div><div class="what"><span class="name">Settle Christmas dinner</span><div class="note">Either the hotel's Christmas dinner, or a holiday meal ordered to pick up on Christmas Eve.</div></div></div>
+  </div>
+
+  <div class="bookend">The numbers, and the options still open — <a class="evt" href="budget.html">see the trip budget →</a></div>
+
+  <footer>Flight times and fares from Google Flights, Dec 2 · hotel rates are the Peabody's published starting rates; Tupelo rates are estimates · restaurant days and hours from each restaurant's own site, and Tupelo availability from OpenTable, Dec 2 · museum and Graceland hours from their own sites · sunrise and sunset are typical for the dates, and the live forecast takes over within 16 days. All times Central. · <a href="../">← All trips</a></footer>
+  </div>
+<script>
+/* Live forecast: refreshes each day's weather chip from Open-Meteo (free, no key)
+   every time the page loads. Chips carry their own coordinates (data-lat/data-lon);
+   fetches are grouped per location and include sunrise/sunset in local time. If the
+   service is unreachable or a date is out of the forecast window, the chip keeps
+   the values baked in below. */
+(function () {
+  var codeMap = {
+    0:["☀️","Clear"],1:["🌤️","Mainly clear"],2:["⛅","Partly cloudy"],
+    3:["☁️","Overcast"],45:["🌫️","Fog"],48:["🌫️","Fog"],
+    51:["🌦️","Light drizzle"],53:["🌦️","Drizzle"],55:["🌦️","Drizzle"],
+    61:["🌧️","Light rain"],63:["🌧️","Rain"],65:["🌧️","Heavy rain"],
+    71:["🌨️","Light snow"],73:["🌨️","Snow"],75:["🌨️","Heavy snow"],
+    80:["🌦️","Showers"],81:["🌦️","Showers"],82:["⛈️","Heavy showers"],
+    85:["🌨️","Snow showers"],86:["🌨️","Snow showers"],
+    95:["⛈️","Thunderstorm"],96:["⛈️","Thunderstorm"],99:["⛈️","Thunderstorm"]
+  };
+  function fmtT(iso){ if(!iso) return ''; var m=iso.match(/T(\d{2}):(\d{2})/); if(!m) return '';
+    var h=+m[1], mm=m[2], ap=h>=12?'PM':'AM'; h=h%12||12; return h+':'+mm+' '+ap; }
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.wxday[data-date]'));
+  if (!chips.length) return;
+  var groups = {};
+  chips.forEach(function (c) {
+    var k = (c.getAttribute('data-lat')||'0') + '|' + (c.getAttribute('data-lon')||'0');
+    (groups[k] = groups[k] || []).push(c);
+  });
+  /* The forecast only reaches 16 days out: skip locations whose dates are all beyond it,
+     and clamp the end date for a group that straddles the edge. */
+  var maxDay = new Date(Date.now() + 15 * 86400000).toISOString().slice(0, 10);
+  var keys = Object.keys(groups).filter(function (k) {
+    return groups[k].some(function (c) { return c.getAttribute('data-date') <= maxDay; });
+  });
+  var updated = 0, pending = keys.length;
+  keys.forEach(function (k) {
+    var g = groups[k], p = k.split('|');
+    var ds = g.map(function (c) { return c.getAttribute('data-date'); }).sort();
+    var end = ds[ds.length - 1] > maxDay ? maxDay : ds[ds.length - 1];
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + p[0] + '&longitude=' + p[1]
+      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset'
+      + '&temperature_unit=fahrenheit&timezone=auto'
+      + '&start_date=' + ds[0] + '&end_date=' + end;
+    fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.daily && d.daily.time) {
+        var day = d.daily;
+        g.forEach(function (chip) {
+          var i = day.time.indexOf(chip.getAttribute('data-date'));
+          if (i < 0) return;
+          var hi = day.temperature_2m_max[i], lo = day.temperature_2m_min[i],
+              pop = day.precipitation_probability_max[i], wc = day.weather_code[i];
+          if (hi == null || isNaN(hi)) return;
+          var m = codeMap[wc] || ["🌤️", "Mixed"];
+          var sr = day.sunrise ? fmtT(day.sunrise[i]) : '', ss = day.sunset ? fmtT(day.sunset[i]) : '';
+          var tail = (chip.textContent.split('—')[1] || '').trim();
+          chip.innerHTML = m[0] + ' <b>' + m[1] + '</b> · ' + Math.round(hi) + '°F · low '
+            + Math.round(lo) + '°F · ' + (pop != null ? pop : '—') + '% precip'
+            + (sr && ss ? ' · <svg class=\"sunico\" aria-label=\"sunrise\"><use href=\"#ico-sunrise\"/></svg> ' + sr + ' <svg class=\"sunico\" aria-label=\"sunset\"><use href=\"#ico-sunset\"/></svg> ' + ss : '')
+            + (tail ? ' — ' + tail : '');
+          updated++;
+        });
+      }
+    }).catch(function () { /* offline or blocked — keep the baked-in values */ }).then(function () {
+      pending--;
+      if (!pending && updated) {
+        var bar = document.querySelector('.wxbar');
+        if (bar && !document.getElementById('wxlivenote')) {
+          var n = document.createElement('div');
+          n.id = 'wxlivenote';
+          n.style.cssText = 'margin-top:8px;font-size:12px;color:#2d6a9f;font-style:italic;';
+          var now = new Date();
+          n.innerHTML = '🔄 Live forecast — refreshed '
+            + now.toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' })
+            + '. Updates automatically each time this page is opened.';
+          bar.appendChild(n);
+        }
+      }
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  function parseWhen(t){
+    var m=t.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+    if(!m) return null;
+    var h=(+m[1])%12; if(/pm/i.test(m[3])) h+=12;
+    return h*60+(m[2]?+m[2]:0);
+  }
+  function run(){
+    var now=new Date();
+    var spans=[].slice.call(document.querySelectorAll('.date[data-day]'));
+    var todayCard=null, todayTz=null;
+    spans.forEach(function(sp){
+      var d=sp.getAttribute('data-day'), tz=sp.getAttribute('data-tz')||'America/Chicago', card=sp.closest('.day');
+      if(!card) return;
+      var today=now.toLocaleDateString('en-CA',{timeZone:tz});
+      if(d<today){ card.classList.add('past'); }
+      else if(d===today){ card.classList.add('today'); todayCard=card; todayTz=tz; }
+    });
+    if(!todayCard) return;                       /* current day not on this page -> stay at top */
+    var lt=new Date(now.toLocaleString('en-US',{timeZone:todayTz}));
+    var nowMin=lt.getHours()*60+lt.getMinutes();
+    var whens=[].slice.call(todayCard.querySelectorAll('.when'));
+    var target=null, lastTimed=null;
+    for(var i=0;i<whens.length;i++){
+      var tm=parseWhen(whens[i].textContent||'');
+      if(tm==null) continue;
+      lastTimed=whens[i];
+      if(tm>=nowMin){ target=whens[i]; break; }
+    }
+    var el=target||lastTimed||todayCard;
+    /* Smooth scrolling needs animation frames, which a background tab doesn't get;
+       if the page hasn't moved shortly after, jump instead. */
+    setTimeout(function(){
+      var y0=window.scrollY;
+      el.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(function(){ if(Math.abs(window.scrollY-y0)<2) el.scrollIntoView({block:'center'}); }, 900);
+    }, 300);
+  }
+  if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded', run);
+})();
+</script>
+</body>
+</html>

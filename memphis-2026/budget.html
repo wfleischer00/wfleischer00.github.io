@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Christmas — Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Barlow:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --paper:#f4f1ea; --card:#ffffff; --ink:#16203a; --ink-soft:#5d6476;
+    --line:#e0dacd; --neon:#c1272d; --neon-soft:#f9e3e2;
+    --blue:#1f3f86; --blue-soft:#e3e9f6; --brass:#b8902c; --brass-soft:#f6eed8;
+    --river:#2a6f77; --river-soft:#e0eff0; --holly:#2f6b3f; --holly-soft:#e3f0e6; --rule:#ece6da;
+  }
+  *{box-sizing:border-box;}
+  html{background:var(--paper);}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 18px 56px;}
+  header{text-align:center;margin-bottom:26px;}
+  .crest{margin:0 auto 10px;width:124px;}
+  .kicker{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--neon);font-weight:600;}
+  h1{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:clamp(40px,7vw,58px);
+    margin:8px 0 4px;letter-spacing:.01em;color:var(--blue);text-wrap:balance;}
+  .sub{font-style:italic;color:var(--ink-soft);font-size:16.5px;text-wrap:balance;}
+  .meta{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .chip{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:999px;padding:5px 13px 4px;color:var(--ink-soft);}
+  .chip b{color:var(--ink);font-weight:600;}
+  .nav{margin-top:16px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+    font-family:Barlow,Helvetica,Arial,sans-serif;font-size:14px;}
+  .nav a{text-decoration:none;color:var(--blue);padding:6px 14px 5px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);}
+  .nav a.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .nav a:hover{border-color:var(--blue);}
+  .wxbar{background:var(--blue-soft);border:1px solid #c8d3ea;border-radius:10px;
+    padding:13px 16px;font-size:14.5px;color:#22386a;margin-bottom:22px;}
+  .wxbar b{color:var(--ink);}
+  .alert{background:var(--neon-soft);border:1px solid #efc4c2;border-radius:10px;padding:13px 16px;
+    font-size:14.5px;color:#7a1c20;margin-bottom:22px;}
+  .alert b{color:#5c1013;}
+  .glance{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;margin-bottom:22px;}
+  .glance h2{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:21px;margin:0 0 6px;color:var(--blue);}
+  .grow{display:flex;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line);font-size:14px;align-items:baseline;}
+  .grow:last-child{border-bottom:none;}
+  .grow .gd{flex:0 0 76px;font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:600;color:var(--neon);letter-spacing:.06em;text-transform:uppercase;}
+  .grow .gp{flex:1;}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px 12px;margin-bottom:18px;box-shadow:0 2px 10px rgba(22,32,58,.05);}
+  .day.memphis{border-top:4px solid var(--blue);}
+  .day.travel{border-top:4px solid var(--brass);}
+  .day.work{border-top:4px solid var(--river);}
+  .day.xmas{border-top:4px solid var(--neon);}
+  .day.todo{border-top:4px solid var(--holly);}
+  .dayhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    border-bottom:2px solid var(--rule);padding-bottom:9px;margin-bottom:4px;}
+  .date{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--neon);font-weight:600;}
+  .title{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:24px;color:var(--ink);}
+  .lodge{margin-left:auto;font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13px;color:var(--ink-soft);}
+  .sunico{width:15px;height:13px;vertical-align:-2px;}
+  .wxday{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13.5px;color:var(--blue);
+    padding:7px 0 4px;border-bottom:1px dotted var(--line);}
+  .fixed{font-size:14px;color:var(--ink-soft);font-style:italic;padding:9px 0 3px;border-bottom:1px dotted var(--line);}
+  .stop{display:flex;gap:14px;padding:11px 0;border-bottom:1px dotted var(--line);}
+  .stop:last-child{border-bottom:none;}
+  .when{flex:0 0 92px;font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13.5px;font-weight:600;
+    color:var(--blue);padding-top:2px;font-variant-numeric:tabular-nums;}
+  .what{flex:1;min-width:0;}
+  .name{font-weight:700;font-size:15.5px;}
+  .tag{display:inline-block;margin-left:7px;font-family:Barlow,Helvetica,Arial,sans-serif;font-size:11px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 7px 1px;vertical-align:1px;}
+  .t-flight{background:var(--brass-soft);color:#7d5f15;}
+  .t-see{background:var(--blue-soft);color:var(--blue);}
+  .t-work{background:var(--river-soft);color:var(--river);}
+  .t-eat{background:var(--neon-soft);color:var(--neon);}
+  .t-relax{background:#eeebe4;color:#6f6450;}
+  .t-todo{background:#fff1d6;color:#94650c;}
+  .t-book{background:var(--holly-soft);color:var(--holly);}
+  .note{font-size:13.5px;color:var(--ink-soft);margin-top:3px;}
+  .dir{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13px;margin-left:8px;color:var(--neon);
+    text-decoration:none;white-space:nowrap;}
+  .dir:hover{text-decoration:underline;}
+  .leg{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);
+    padding:4px 0 4px 106px;}
+  .day.past{opacity:.55;}
+  .day.past .title,.day.past .date,.day.past .lodge{text-decoration:line-through;}
+  .day.today{box-shadow:0 0 0 2px var(--neon),0 6px 18px rgba(193,39,45,.12);}
+  .day.today .date{color:var(--brass);}
+  .bookend{text-align:center;font-style:italic;color:var(--ink-soft);margin:26px 0 8px;font-size:15px;}
+  .evt{color:var(--neon);}
+  footer{margin-top:26px;text-align:center;font-size:12.5px;color:var(--ink-soft);font-style:italic;}
+  footer a{color:var(--blue);}
+  @media(max-width:520px){.stop{flex-direction:column;gap:2px;}.when{flex:none;}.leg{padding-left:0;}.lodge{margin-left:0;flex-basis:100%;}.grow .gd{flex-basis:64px;}}
+
+  .totalbar{position:sticky;top:0;z-index:5;background:rgba(244,241,234,.96);backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -18px 18px;padding:10px 18px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .totalbar .lbl{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);}
+  .totalbar .amt{font-family:"Abril Fatface",Georgia,serif;font-size:28px;color:var(--neon);font-variant-numeric:tabular-nums;}
+  .totalbar .btns{margin-left:auto;display:flex;gap:6px;}
+  .btn{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13px;border:1px solid var(--line);background:var(--card);
+    color:var(--blue);border-radius:999px;padding:5px 12px 4px;cursor:pointer;}
+  .btn:hover{border-color:var(--blue);}
+  .opt{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px dotted var(--line);cursor:pointer;border-radius:6px;}
+  .opt:last-of-type{border-bottom:none;}
+  .opt:hover{background:#faf8f3;}
+  .opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--neon);flex:none;cursor:pointer;}
+  .opt .txt{flex:1;min-width:0;}
+  .opt .lab{font-weight:700;font-size:15px;}
+  .opt .det{display:block;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .opt .n{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px;text-align:right;}
+  .opt.on{background:var(--neon-soft);}
+  .opt.on .n{color:var(--neon);}
+  .badge{font-family:Helvetica,Arial,sans-serif;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;
+    padding:1px 5px;margin-left:6px;vertical-align:2px;font-weight:600;}
+  .b-rec{color:#fff;background:var(--blue);}
+  .b-est{color:var(--brass);border:1px solid var(--brass);}
+  .b-book{color:#fff;background:var(--holly);}
+  .opt.booked{cursor:default;}
+  .opt.booked.on{background:#e9f3ec;}
+  .opt.booked.on .n{color:var(--holly);}
+  .gintro{font-size:13.5px;color:var(--ink-soft);font-style:italic;padding:8px 0 4px;}
+  .tblwrap{overflow-x:auto;}
+  table.btab{width:100%;border-collapse:collapse;font-size:14px;}
+  .btab th,.btab td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  .btab th.n,.btab td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .btab thead th{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:11.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-soft);border-bottom:2px solid var(--rule);}
+  .btab tfoot td{font-weight:700;border-top:2px solid var(--rule);border-bottom:none;color:var(--neon);}
+  .btab td.sel{color:var(--ink-soft);font-size:13px;}
+  .sec{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);
+    display:flex;align-items:center;gap:12px;margin:30px 0 14px;}
+  .sec::before,.sec::after{content:"";flex:1;border-top:1px solid var(--line);}
+  @media(max-width:520px){.totalbar .btns{margin-left:0;}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <svg class="crest" viewBox="0 0 140 72" aria-hidden="true">
+        <!-- a Peabody mallard on the Mississippi, under a Christmas star -->
+        <path d="M70 4l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L70 18.3 64.1 22l1.7-6.7-5.3-4.4 6.9-.5z" fill="#b8902c"/>
+        <path d="M44 52c0-9 8-15 19-15h12c2-6 7-10 13-10 5 0 9 3 9 7 0 2-1 3-3 3l7 2-7 2c-1 4-4 7-8 9 3 1 6 3 7 6H50c-4 0-6-2-6-4z" fill="#1f3f86"/>
+        <path d="M84 34c2-4 5-6 8-6 4 0 6 2 6 5" fill="none" stroke="#2f6b3f" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="91" cy="33" r="1.6" fill="#fff"/>
+        <path d="M58 44c6-3 14-3 20 1" fill="none" stroke="#c1272d" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M10 62c8-4 16 4 24 0s16 4 24 0 16 4 24 0 16 4 24 0 16 4 24 0" fill="none" stroke="#2a6f77" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18 69c8-4 16 4 24 0s16 4 24 0 16 4 24 0 16 4 24 0" fill="none" stroke="#2a6f77" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <div class="kicker">Memphis, Tennessee &middot; Tupelo, Mississippi</div>
+      <h1>Blue Christmas</h1>
+      <div class="sub">The budget: the options for each piece, and what the plan costs as ticked</div>
+      <div class="meta"><span class="chip"><b>Dec 20 – 28, 2026</b>&nbsp;· 8 nights</span><span class="chip"><b>The Peabody</b> · 3 nights</span><span class="chip"><b>Hotel Tupelo</b> · 5 nights</span><span class="chip"><b>Planning</b> · nothing booked yet</span></div>
+      <nav class="nav"><a href="../" title="All trips">⌂ Trips</a><a href="index.html">Itinerary</a><a href="budget.html" class="active">Budget</a></nav>
+    </header>
+
+  <div class="totalbar"><span class="lbl">Your selection</span><span class="amt" data-total>$0</span><span class="btns"><button class="btn" id="btn-rec" type="button">Recommended</button><button class="btn" id="btn-clear" type="button">Booked only</button></span></div>
+
+  <div class="day">
+    <div class="dayhead"><span class="date">Summary</span><span class="title">The whole trip, by line</span><span class="lodge">tick options below to change it</span></div>
+    <div class="tblwrap"><table class="btab">
+      <thead><tr><th>Item</th><th>Selected</th><th class="n">Total</th></tr></thead>
+      <tbody><tr><td>Flights</td><td class="sel" data-sumsel="fly">—</td><td class="n" data-sumamt="fly">—</td></tr><tr><td>DFW home and back</td><td class="sel" data-sumsel="dfw">—</td><td class="n" data-sumamt="dfw">—</td></tr><tr><td>Rental car</td><td class="sel" data-sumsel="car">—</td><td class="n" data-sumamt="car">—</td></tr><tr><td>The Peabody</td><td class="sel" data-sumsel="mem">—</td><td class="n" data-sumamt="mem">—</td></tr><tr><td>Hotel Tupelo</td><td class="sel" data-sumsel="tup">—</td><td class="n" data-sumamt="tup">—</td></tr><tr><td>Dinners out</td><td class="sel" data-sumsel="din">—</td><td class="n" data-sumamt="din">—</td></tr><tr><td>Christmas dinners</td><td class="sel" data-sumsel="xmas">—</td><td class="n" data-sumamt="xmas">—</td></tr><tr><td>Graceland</td><td class="sel" data-sumsel="gl">—</td><td class="n" data-sumamt="gl">—</td></tr><tr><td>Museums and lights</td><td class="sel" data-sumsel="see">—</td><td class="n" data-sumamt="see">—</td></tr><tr><td>Breakfasts and lunches</td><td class="sel" data-sumsel="meals">—</td><td class="n" data-sumamt="meals">—</td></tr><tr><td>The Feathers Spa</td><td class="sel" data-sumsel="spa">—</td><td class="n" data-sumamt="spa">—</td></tr></tbody>
+      <tfoot><tr><td>Total</td><td class="sel"></td><td class="n" data-total>$0</td></tr></tfoot>
+    </table></div>
+    <div class="note">Prices are for both of you. Nothing is booked yet. <b>Pick</b> marks the itinerary's plan, and <b>est</b> marks an estimate rather than a quoted price. Your ticks are saved in this browser only.</div>
+  </div>
+
+  <div class="sec">Still to choose</div>
+
+  <div class="day" id="g-fly">
+    <div class="dayhead"><span class="date">Dec 20 &amp; 28</span><span class="title">Flights, DFW ⇄ Memphis</span><span class="lodge">pick one</span></div>
+    <div class="gintro">American nonstops priced on Google Flights on Dec 2 for one adult round trip, then doubled: out Sun 9:30 AM → 11:08 AM, home Mon 11:59 AM → 1:54 PM. Google shows Christmas-week fares as high.</div>
+    <label class="opt on"><input type="checkbox" id="fly-main" data-g="fly" data-mode="one" data-cost="726" data-tva="0" data-short="Main Cabin, both of you" data-rec="1" checked><span class="txt"><span class="lab">Main Cabin, both of you</span><span class="badge b-rec">pick</span><span class="det">$363 each round trip. Upgrades can be bought or requested later.</span></span><span class="n">$726</span></label>
+    <label class="opt"><input type="checkbox" id="fly-first" data-g="fly" data-mode="one" data-cost="1600" data-tva="0" data-short="First, both of you"><span class="txt"><span class="lab">First, both of you</span><span class="badge b-est">est</span><span class="det">Not priced yet: a rough figure for first on both mainline flights. Check when booking.</span></span><span class="n">$1,600</span></label>
+  </div>
+
+  <div class="day" id="g-dfw">
+    <div class="dayhead"><span class="date">Dec 20 &amp; 28</span><span class="title">DFW, home and back</span><span class="lodge">pick one</span></div>
+    <label class="opt on"><input type="checkbox" id="dfw-alto" data-g="dfw" data-mode="one" data-cost="170" data-tva="0" data-short="Alto both ways" data-rec="1" checked><span class="txt"><span class="lab">Alto both ways</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">About $75–95 each way from central Dallas, no surge.</span></span><span class="n">$170</span></label>
+    <label class="opt"><input type="checkbox" id="dfw-park" data-g="dfw" data-mode="one" data-cost="240" data-tva="0" data-short="Drive and park at DFW, 8 days"><span class="txt"><span class="lab">Drive and park at DFW, 8 days</span><span class="badge b-est">est</span><span class="det">About $30 a day in terminal parking.</span></span><span class="n">$240</span></label>
+  </div>
+
+  <div class="day" id="g-car">
+    <div class="dayhead"><span class="date">Dec 20 – 28</span><span class="title">Rental car, MEM to MEM</span><span class="lodge">pick one</span></div>
+    <div class="gintro">Eight days, picked up and returned at Memphis airport, plus fuel for about 450 miles.</div>
+    <label class="opt on"><input type="checkbox" id="car-suv" data-g="car" data-mode="one" data-cost="650" data-tva="0" data-short="Midsize SUV" data-rec="1" checked><span class="txt"><span class="lab">Midsize SUV</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">About $70 a day with taxes and fees, plus about $60 of fuel.</span></span><span class="n">$650</span></label>
+    <label class="opt"><input type="checkbox" id="car-prem" data-g="car" data-mode="one" data-cost="950" data-tva="0" data-short="Premium SUV"><span class="txt"><span class="lab">Premium SUV</span><span class="badge b-est">est</span><span class="det">About $105 a day with taxes and fees, plus fuel.</span></span><span class="n">$950</span></label>
+  </div>
+
+  <div class="day" id="g-mem">
+    <div class="dayhead"><span class="date">Dec 20 – 23</span><span class="title">The Peabody, 3 nights</span><span class="lodge">pick one</span></div>
+    <div class="gintro">Published starting rates from the Peabody's site, times three nights, plus Memphis hotel tax (about 18%). The real rate for these dates shows when you book.</div>
+    <label class="opt on"><input type="checkbox" id="mem-jr" data-g="mem" data-mode="one" data-cost="2230" data-tva="0" data-short="Junior Suite" data-rec="1" checked><span class="txt"><span class="lab">Junior Suite</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">From $630 a night: a separate sitting area, for a three-night stay.</span></span><span class="n">$2,230</span></label>
+    <label class="opt"><input type="checkbox" id="mem-king" data-g="mem" data-mode="one" data-cost="1040" data-tva="0" data-short="Premium King"><span class="txt"><span class="lab">Premium King</span><span class="badge b-est">est</span><span class="det">From $294 a night.</span></span><span class="n">$1,040</span></label>
+    <label class="opt"><input type="checkbox" id="mem-rj" data-g="mem" data-mode="one" data-cost="4315" data-tva="0" data-short="Romeo & Juliet two-story suite"><span class="txt"><span class="lab">Romeo &amp; Juliet two-story suite</span><span class="badge b-est">est</span><span class="det">From about $1,219 a night: the Peabody's two-level suites with a spiral staircase. Confirm by phone.</span></span><span class="n">$4,315</span></label>
+    <label class="opt"><input type="checkbox" id="mem-cs" data-g="mem" data-mode="one" data-cost="990" data-tva="0" data-short="The Central Station (Curio), instead of the Peabody"><span class="txt"><span class="lab">The Central Station (Curio), instead of the Peabody</span><span class="badge b-est">est</span><span class="det">The restored train station on South Main, a Hotel Collection property with an upgrade, a $100 hotel credit, noon check-in and 4 PM checkout. About $280 a night.</span></span><span class="n">$990</span></label>
+  </div>
+
+  <div class="day" id="g-tup">
+    <div class="dayhead"><span class="date">Dec 23 – 28</span><span class="title">Tupelo, 5 nights</span><span class="lodge">pick one</span></div>
+    <div class="gintro">No published rates for these dates: estimates for Christmas week, plus about 12% tax.</div>
+    <label class="opt on"><input type="checkbox" id="tup-suite" data-g="tup" data-mode="one" data-cost="1680" data-tva="0" data-short="Hotel Tupelo, a corner suite" data-rec="1" checked><span class="txt"><span class="lab">Hotel Tupelo, a corner suite</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">The King's or Tupelo Suite: 912 sq ft, living room, bar, bedroom and a half bath. Downtown on Fairpark, five minutes from the hospital.</span></span><span class="n">$1,680</span></label>
+    <label class="opt"><input type="checkbox" id="tup-king" data-g="tup" data-mode="one" data-cost="950" data-tva="0" data-short="Hotel Tupelo, King Deluxe"><span class="txt"><span class="lab">Hotel Tupelo, King Deluxe</span><span class="badge b-est">est</span><span class="det">425 sq ft with a small sitting area.</span></span><span class="n">$950</span></label>
+    <label class="opt"><input type="checkbox" id="tup-home2" data-g="tup" data-mode="one" data-cost="730" data-tva="0" data-short="Home2 Suites, a suite with a kitchen"><span class="txt"><span class="lab">Home2 Suites, a suite with a kitchen</span><span class="badge b-est">est</span><span class="det">Practical rather than grand, but a kitchen makes Christmas Day easy.</span></span><span class="n">$730</span></label>
+  </div>
+
+  <div class="day" id="g-din">
+    <div class="dayhead"><span class="date">Dec 20 – 26</span><span class="title">The booked-ahead dinners</span><span class="lodge">tick each</span></div>
+    <div class="gintro">Estimates for two with wine, tax and tip.</div>
+    <label class="opt on"><input type="checkbox" id="din-cp" data-g="din" data-mode="many" data-cost="450" data-tva="0" data-short="Chez Philippe, Sun" data-rec="1" checked><span class="txt"><span class="lab">Chez Philippe, Sun</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">The Peabody's French dining room.</span></span><span class="n">$450</span></label>
+    <label class="opt on"><input type="checkbox" id="din-ff" data-g="din" data-mode="many" data-cost="300" data-tva="0" data-short="Folk's Folly, Mon" data-rec="1" checked><span class="txt"><span class="lab">Folk's Folly, Mon</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Prime steakhouse.</span></span><span class="n">$300</span></label>
+    <label class="opt on"><input type="checkbox" id="din-am" data-g="din" data-mode="many" data-cost="250" data-tva="0" data-short="Andrew Michael, Tue" data-rec="1" checked><span class="txt"><span class="lab">Andrew Michael, Tue</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Michelin Recommended Italian.</span></span><span class="n">$250</span></label>
+    <label class="opt on"><input type="checkbox" id="din-wd" data-g="din" data-mode="many" data-cost="220" data-tva="0" data-short="Woody's, Wed" data-rec="1" checked><span class="txt"><span class="lab">Woody's, Wed</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Tupelo steakhouse.</span></span><span class="n">$220</span></label>
+    <label class="opt on"><input type="checkbox" id="din-ph" data-g="din" data-mode="many" data-cost="220" data-tva="0" data-short="Park Heights, Sat" data-rec="1" checked><span class="txt"><span class="lab">Park Heights, Sat</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Tupelo's best-reviewed dining room.</span></span><span class="n">$220</span></label>
+  </div>
+
+  <div class="day" id="g-xmas">
+    <div class="dayhead"><span class="date">Dec 24 – 27</span><span class="title">Christmas Eve, Christmas Day and Sunday dinners</span><span class="lodge">estimate</span></div>
+    <label class="opt on"><input type="checkbox" id="xmas-hotel" data-g="xmas" data-mode="one" data-cost="450" data-tva="0" data-short="At the hotel or ordered in" data-rec="1" checked><span class="txt"><span class="lab">At the hotel or ordered in</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Jobos on Christmas Eve and Christmas Day if it serves, an easy Sunday.</span></span><span class="n">$450</span></label>
+  </div>
+
+  <div class="day" id="g-gl">
+    <div class="dayhead"><span class="date">Mon Dec 21</span><span class="title">Graceland</span><span class="lodge">pick one</span></div>
+    <label class="opt on"><input type="checkbox" id="gl-uvip" data-g="gl" data-mode="one" data-cost="480" data-tva="0" data-short="Ultimate VIP tour, both of you" data-rec="1" checked><span class="txt"><span class="lab">Ultimate VIP tour, both of you</span><span class="badge b-rec">pick</span><span class="det">$240 each: guided mansion tour, the planes and the museum complex, lunch in the VIP lounge.</span></span><span class="n">$480</span></label>
+    <label class="opt"><input type="checkbox" id="gl-exp" data-g="gl" data-mode="one" data-cost="170" data-tva="0" data-short="Elvis Experience, both of you"><span class="txt"><span class="lab">Elvis Experience, both of you</span><span class="det">$85 each, self-guided.</span></span><span class="n">$170</span></label>
+  </div>
+
+  <div class="day" id="g-see">
+    <div class="dayhead"><span class="date">Dec 20 – 27</span><span class="title">Museums and lights</span><span class="lodge">estimate</span></div>
+    <div class="gintro">Civil Rights Museum $50, Sun Studio $40, Stax $40, Holiday Wonders $34, Memphis Art Museum and the Elvis Birthplace about $80.</div>
+    <label class="opt on"><input type="checkbox" id="see-all" data-g="see" data-mode="one" data-cost="245" data-tva="0" data-short="Everything on the itinerary" data-rec="1" checked><span class="txt"><span class="lab">Everything on the itinerary</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">For two.</span></span><span class="n">$245</span></label>
+  </div>
+
+  <div class="day" id="g-meals">
+    <div class="dayhead"><span class="date">Dec 20 – 28</span><span class="title">Breakfasts and lunches</span><span class="lodge">estimate</span></div>
+    <label class="opt on"><input type="checkbox" id="meals-est" data-g="meals" data-mode="one" data-cost="700" data-tva="0" data-short="Eight days of breakfasts, lunches and coffee" data-rec="1" checked><span class="txt"><span class="lab">Eight days of breakfasts, lunches and coffee</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Hotel breakfasts, Graceland lunch is included with the VIP tour.</span></span><span class="n">$700</span></label>
+  </div>
+
+  <div class="day" id="g-spa">
+    <div class="dayhead"><span class="date">Tue Dec 22</span><span class="title">The Feathers Spa</span><span class="lodge">estimate</span></div>
+    <label class="opt"><input type="checkbox" id="spa-couples" data-g="spa" data-mode="one" data-cost="450" data-tva="0" data-short="Massages for two at the Peabody"><span class="txt"><span class="lab">Massages for two at the Peabody</span><span class="badge b-est">est</span><span class="det">About $180–200 each for an hour, plus tip.</span></span><span class="n">$450</span></label>
+  </div>
+
+  <div class="bookend">Back to the plan — <a class="evt" href="index.html">the itinerary →</a></div>
+
+  <footer>Fares from Google Flights, Dec 2 · Peabody rates are its published starting rates · Graceland and museum prices from their own sites · everything marked est is a researched estimate · <a href="../">← All trips</a></footer>
+  </div>
+<script>
+(function(){
+  var KEY='memphis2026-budget-v1';
+  var boxes=[].slice.call(document.querySelectorAll('input[data-g]'));
+  function fmt(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(boxes.filter(function(b){return b.checked;}).map(function(b){return b.id;}))); }catch(e){} }
+  function restore(){
+    try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(!s) return;
+      boxes.forEach(function(b){ b.checked = s.indexOf(b.id)>=0; }); }catch(e){}
+  }
+  function update(){
+    var total=0, tva=0, by={};
+    boxes.forEach(function(b){
+      b.closest('.opt').classList.toggle('on', b.checked);
+      var g=b.getAttribute('data-g'); by[g]=by[g]||{sum:0,tva:0,names:[]};
+      if(b.checked){ var c=+b.getAttribute('data-cost'), t=+b.getAttribute('data-tva');
+        total+=c; tva+=t; by[g].sum+=c; by[g].tva+=t; by[g].names.push(b.getAttribute('data-short')); }
+    });
+    Object.keys(by).forEach(function(g){
+      var has=by[g].names.length;
+      var r=document.querySelector('[data-sumamt="'+g+'"]'); if(r) r.textContent=has?fmt(by[g].sum):'—';
+      var t=document.querySelector('[data-sumtva="'+g+'"]'); if(t) t.textContent=has&&by[g].tva?fmt(by[g].tva):'—';
+      var n=document.querySelector('[data-sumsel="'+g+'"]'); if(n) n.textContent=has?by[g].names.join(' + '):'nothing selected';
+    });
+    [].slice.call(document.querySelectorAll('[data-total]')).forEach(function(e){ e.textContent=fmt(total); });
+    [].slice.call(document.querySelectorAll('[data-tva-total]')).forEach(function(e){ e.textContent=fmt(tva); });
+    [].slice.call(document.querySelectorAll('[data-pers-total]')).forEach(function(e){ e.textContent=fmt(total-tva); });
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      if(b.checked && b.getAttribute('data-mode')==='one'){
+        boxes.forEach(function(o){ if(o!==b && o.getAttribute('data-g')===b.getAttribute('data-g')) o.checked=false; });
+      }
+      update(); save();
+    });
+  });
+  var rec=document.getElementById('btn-rec'), clr=document.getElementById('btn-clear');
+  if(rec) rec.addEventListener('click', function(){ boxes.forEach(function(b){ b.checked=b.hasAttribute('data-rec'); }); update(); save(); });
+  if(clr) clr.addEventListener('click', function(){ boxes.forEach(function(b){ b.checked=b.hasAttribute('data-booked'); }); update(); save(); });
+  restore();
+  boxes.forEach(function(b){
+    if(!b.hasAttribute('data-booked')) return;
+    b.checked=true;
+    if(b.getAttribute('data-mode')==='one') boxes.forEach(function(o){ if(o!==b && o.getAttribute('data-g')===b.getAttribute('data-g')) o.checked=false; });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
