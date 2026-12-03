@@ -154,7 +154,7 @@
       <div class="kicker">Memphis, Tennessee &middot; Tupelo, Mississippi</div>
       <h1>Blue Christmas</h1>
       <div class="sub">The budget: the options for each piece, and what the plan costs as ticked</div>
-      <div class="meta"><span class="chip"><b>Dec 20 – 28, 2026</b>&nbsp;· 8 nights</span><span class="chip"><b>The Peabody</b> · 3 nights</span><span class="chip"><b>Hotel Tupelo</b> · 5 nights</span><span class="chip"><b>Planning</b> · nothing booked yet</span></div>
+      <div class="meta"><span class="chip"><b>Dec 20 – 28, 2026</b>&nbsp;· 8 nights</span><span class="chip"><b>The Peabody</b> · 3 nights</span><span class="chip"><b>Hotel Tupelo</b> · 5 nights</span><span class="chip"><b>Booked</b> · flights and car</span></div>
       <nav class="nav"><a href="../" title="All trips">⌂ Trips</a><a href="index.html">Itinerary</a><a href="budget.html" class="active">Budget</a></nav>
     </header>
 
@@ -167,7 +167,7 @@
       <tbody><tr><td>Flights</td><td class="sel" data-sumsel="fly">—</td><td class="n" data-sumamt="fly">—</td></tr><tr><td>DFW home and back</td><td class="sel" data-sumsel="dfw">—</td><td class="n" data-sumamt="dfw">—</td></tr><tr><td>Rental car</td><td class="sel" data-sumsel="car">—</td><td class="n" data-sumamt="car">—</td></tr><tr><td>The Peabody</td><td class="sel" data-sumsel="mem">—</td><td class="n" data-sumamt="mem">—</td></tr><tr><td>Hotel Tupelo</td><td class="sel" data-sumsel="tup">—</td><td class="n" data-sumamt="tup">—</td></tr><tr><td>Dinners out</td><td class="sel" data-sumsel="din">—</td><td class="n" data-sumamt="din">—</td></tr><tr><td>Christmas dinners</td><td class="sel" data-sumsel="xmas">—</td><td class="n" data-sumamt="xmas">—</td></tr><tr><td>Graceland</td><td class="sel" data-sumsel="gl">—</td><td class="n" data-sumamt="gl">—</td></tr><tr><td>Museums and lights</td><td class="sel" data-sumsel="see">—</td><td class="n" data-sumamt="see">—</td></tr><tr><td>Breakfasts and lunches</td><td class="sel" data-sumsel="meals">—</td><td class="n" data-sumamt="meals">—</td></tr><tr><td>The Feathers Spa</td><td class="sel" data-sumsel="spa">—</td><td class="n" data-sumamt="spa">—</td></tr></tbody>
       <tfoot><tr><td>Total</td><td class="sel"></td><td class="n" data-total>$0</td></tr></tfoot>
     </table></div>
-    <div class="note">Prices are for both of you. Nothing is booked yet. <b>Pick</b> marks the itinerary's plan, and <b>est</b> marks an estimate rather than a quoted price. Your ticks are saved in this browser only.</div>
+    <div class="note">Prices are for both of you. <b>Booked</b> rows are locked in; the flights and the car are booked. <b>Pick</b> marks the itinerary's plan, and <b>est</b> marks an estimate rather than a quoted price. Your ticks are saved in this browser only.</div>
   </div>
 
   <div class="sec">Still to choose</div>
@@ -175,8 +175,7 @@
   <div class="day" id="g-fly">
     <div class="dayhead"><span class="date">Dec 20 &amp; 28</span><span class="title">Flights, DFW ⇄ Memphis</span><span class="lodge">pick one</span></div>
     <div class="gintro">American nonstops priced on Google Flights on Dec 2 for one adult round trip, then doubled: out Sun 9:30 AM → 11:08 AM, home Mon 11:59 AM → 1:54 PM. Google shows Christmas-week fares as high.</div>
-    <label class="opt on"><input type="checkbox" id="fly-main" data-g="fly" data-mode="one" data-cost="726" data-tva="0" data-short="Main Cabin, both of you" data-rec="1" checked><span class="txt"><span class="lab">Main Cabin, both of you</span><span class="badge b-rec">pick</span><span class="det">$363 each round trip. Upgrades can be bought or requested later.</span></span><span class="n">$726</span></label>
-    <label class="opt"><input type="checkbox" id="fly-first" data-g="fly" data-mode="one" data-cost="1600" data-tva="0" data-short="First, both of you"><span class="txt"><span class="lab">First, both of you</span><span class="badge b-est">est</span><span class="det">Not priced yet: a rough figure for first on both mainline flights. Check when booking.</span></span><span class="n">$1,600</span></label>
+    <label class="opt booked on"><input type="checkbox" id="fly-booked" data-g="fly" data-mode="one" data-cost="1057.60" data-tva="0" data-short="First out, Main Cabin home (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">First out, Main Cabin home</span><span class="badge b-book">booked</span><span class="det">Ticketed Dec 2: first class on the 9:30 AM out, seats 1A and 1B; Main Cabin on the 11:59 AM home, seats 10E and 10F. $528.80 each with taxes.</span></span><span class="n">$1,058</span></label>
   </div>
 
   <div class="day" id="g-dfw">
@@ -188,8 +187,7 @@
   <div class="day" id="g-car">
     <div class="dayhead"><span class="date">Dec 20 – 28</span><span class="title">Rental car, MEM to MEM</span><span class="lodge">pick one</span></div>
     <div class="gintro">Eight days, picked up and returned at Memphis airport, plus fuel for about 450 miles.</div>
-    <label class="opt on"><input type="checkbox" id="car-suv" data-g="car" data-mode="one" data-cost="650" data-tva="0" data-short="Midsize SUV" data-rec="1" checked><span class="txt"><span class="lab">Midsize SUV</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">About $70 a day with taxes and fees, plus about $60 of fuel.</span></span><span class="n">$650</span></label>
-    <label class="opt"><input type="checkbox" id="car-prem" data-g="car" data-mode="one" data-cost="950" data-tva="0" data-short="Premium SUV"><span class="txt"><span class="lab">Premium SUV</span><span class="badge b-est">est</span><span class="det">About $105 a day with taxes and fees, plus fuel.</span></span><span class="n">$950</span></label>
+    <label class="opt booked on"><input type="checkbox" id="car-avis" data-g="car" data-mode="one" data-cost="630" data-tva="0" data-short="Avis standard SUV (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Avis standard SUV</span><span class="badge b-book">booked</span><span class="det">Prepaid $569.72 with taxes and fees: pick up at MEM Sun 11:30 AM, return Mon Dec 28 10:00 AM, unlimited miles. Plus about $60 of fuel.</span></span><span class="n">$630</span></label>
   </div>
 
   <div class="day" id="g-mem">
