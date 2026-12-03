@@ -135,6 +135,10 @@
   .sec{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);
     display:flex;align-items:center;gap:12px;margin:30px 0 14px;}
   .sec::before,.sec::after{content:"";flex:1;border-top:1px solid var(--line);}
+  .totalbar .split{font-family:Barlow,Helvetica,Arial,sans-serif;font-size:13px;color:var(--ink-soft);}
+  .totalbar .split b{font-variant-numeric:tabular-nums;color:var(--river);}
+  .totalbar .split b.p{color:var(--neon);}
+  .b-ch{color:var(--river);border:1px solid var(--river);}
   @media(max-width:520px){.totalbar .btns{margin-left:0;}}
 </style>
 </head>
@@ -158,16 +162,16 @@
       <nav class="nav"><a href="../" title="All trips">⌂ Trips</a><a href="index.html">Itinerary</a><a href="budget.html" class="active">Budget</a></nav>
     </header>
 
-  <div class="totalbar"><span class="lbl">Your selection</span><span class="amt" data-total>$0</span><span class="btns"><button class="btn" id="btn-rec" type="button">Recommended</button><button class="btn" id="btn-clear" type="button">Booked only</button></span></div>
+  <div class="totalbar"><span class="lbl">Your selection</span><span class="amt" data-total>$0</span><span class="split">CompHealth reimburses <b data-tva-total>$0</b> · yours <b class="p" data-pers-total>$0</b></span><span class="btns"><button class="btn" id="btn-rec" type="button">Recommended</button><button class="btn" id="btn-clear" type="button">Booked only</button></span></div>
 
   <div class="day">
     <div class="dayhead"><span class="date">Summary</span><span class="title">The whole trip, by line</span><span class="lodge">tick options below to change it</span></div>
     <div class="tblwrap"><table class="btab">
-      <thead><tr><th>Item</th><th>Selected</th><th class="n">Total</th></tr></thead>
-      <tbody><tr><td>Flights</td><td class="sel" data-sumsel="fly">—</td><td class="n" data-sumamt="fly">—</td></tr><tr><td>DFW home and back</td><td class="sel" data-sumsel="dfw">—</td><td class="n" data-sumamt="dfw">—</td></tr><tr><td>Rental car</td><td class="sel" data-sumsel="car">—</td><td class="n" data-sumamt="car">—</td></tr><tr><td>The Peabody</td><td class="sel" data-sumsel="mem">—</td><td class="n" data-sumamt="mem">—</td></tr><tr><td>Hotel Tupelo</td><td class="sel" data-sumsel="tup">—</td><td class="n" data-sumamt="tup">—</td></tr><tr><td>Dinners out</td><td class="sel" data-sumsel="din">—</td><td class="n" data-sumamt="din">—</td></tr><tr><td>Christmas dinners</td><td class="sel" data-sumsel="xmas">—</td><td class="n" data-sumamt="xmas">—</td></tr><tr><td>Graceland</td><td class="sel" data-sumsel="gl">—</td><td class="n" data-sumamt="gl">—</td></tr><tr><td>Museums and lights</td><td class="sel" data-sumsel="see">—</td><td class="n" data-sumamt="see">—</td></tr><tr><td>Breakfasts and lunches</td><td class="sel" data-sumsel="meals">—</td><td class="n" data-sumamt="meals">—</td></tr><tr><td>The Feathers Spa</td><td class="sel" data-sumsel="spa">—</td><td class="n" data-sumamt="spa">—</td></tr></tbody>
-      <tfoot><tr><td>Total</td><td class="sel"></td><td class="n" data-total>$0</td></tr></tfoot>
+      <thead><tr><th>Item</th><th>Selected</th><th class="n">CompHealth</th><th class="n">Total</th></tr></thead>
+      <tbody><tr><td>Flights</td><td class="sel" data-sumsel="fly">—</td><td class="n" data-sumtva="fly">—</td><td class="n" data-sumamt="fly">—</td></tr><tr><td>DFW home and back</td><td class="sel" data-sumsel="dfw">—</td><td class="n" data-sumtva="dfw">—</td><td class="n" data-sumamt="dfw">—</td></tr><tr><td>Rental car</td><td class="sel" data-sumsel="car">—</td><td class="n" data-sumtva="car">—</td><td class="n" data-sumamt="car">—</td></tr><tr><td>The Peabody</td><td class="sel" data-sumsel="mem">—</td><td class="n" data-sumtva="mem">—</td><td class="n" data-sumamt="mem">—</td></tr><tr><td>Hotel Tupelo</td><td class="sel" data-sumsel="tup">—</td><td class="n" data-sumtva="tup">—</td><td class="n" data-sumamt="tup">—</td></tr><tr><td>Dinners out</td><td class="sel" data-sumsel="din">—</td><td class="n" data-sumtva="din">—</td><td class="n" data-sumamt="din">—</td></tr><tr><td>Christmas dinners</td><td class="sel" data-sumsel="xmas">—</td><td class="n" data-sumtva="xmas">—</td><td class="n" data-sumamt="xmas">—</td></tr><tr><td>Graceland</td><td class="sel" data-sumsel="gl">—</td><td class="n" data-sumtva="gl">—</td><td class="n" data-sumamt="gl">—</td></tr><tr><td>Museums and lights</td><td class="sel" data-sumsel="see">—</td><td class="n" data-sumtva="see">—</td><td class="n" data-sumamt="see">—</td></tr><tr><td>Breakfasts and lunches</td><td class="sel" data-sumsel="meals">—</td><td class="n" data-sumtva="meals">—</td><td class="n" data-sumamt="meals">—</td></tr><tr><td>The Feathers Spa</td><td class="sel" data-sumsel="spa">—</td><td class="n" data-sumtva="spa">—</td><td class="n" data-sumamt="spa">—</td></tr></tbody>
+      <tfoot><tr><td>Total</td><td class="sel">yours <span data-pers-total>$0</span></td><td class="n" data-tva-total>$0</td><td class="n" data-total>$0</td></tr></tfoot>
     </table></div>
-    <div class="note">Prices are for both of you. <b>Booked</b> rows are locked in; the flights, the car and both hotels are booked. <b>Pick</b> marks the itinerary's plan, and <b>est</b> marks an estimate rather than a quoted price. Your ticks are saved in this browser only.</div>
+    <div class="note">Prices are for both of you. <b>CompHealth</b> is what the locums agency reimburses for the Tupelo assignment: William's Main Cabin ticket, the rental car and its gas, getting to and from DFW, and the Hotel Tupelo nights from Wednesday on. The Memphis nights, the upgrade, Elissa's ticket and all meals are yours. <b>Booked</b> rows are locked in; the flights, the car and both hotels are booked. <b>Pick</b> marks the itinerary's plan, and <b>est</b> marks an estimate rather than a quoted price. Your ticks are saved in this browser only.</div>
   </div>
 
   <div class="sec">Still to choose</div>
@@ -175,19 +179,19 @@
   <div class="day" id="g-fly">
     <div class="dayhead"><span class="date">Dec 20 &amp; 28</span><span class="title">Flights, DFW ⇄ Memphis</span><span class="lodge">pick one</span></div>
     <div class="gintro">American nonstops priced on Google Flights on Dec 2 for one adult round trip, then doubled: out Sun 9:30 AM → 11:08 AM, home Mon 11:59 AM → 1:54 PM. Google shows Christmas-week fares as high.</div>
-    <label class="opt booked on"><input type="checkbox" id="fly-booked" data-g="fly" data-mode="one" data-cost="1211.60" data-tva="0" data-short="First out, Main Cabin home (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">First out, Main Cabin home</span><span class="badge b-book">booked</span><span class="det">Main Cabin tickets, $528.80 each with taxes, then upgraded to first on the 9:30 AM out for $77 each (seats 1A and 1B). Main Cabin on the 11:59 AM home, seats 10E and 10F.</span></span><span class="n">$1,212</span></label>
+    <label class="opt booked on"><input type="checkbox" id="fly-booked" data-g="fly" data-mode="one" data-cost="1211.60" data-tva="528.80" data-short="First out, Main Cabin home (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">First out, Main Cabin home</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">booked</span><span class="det">Main Cabin tickets, $528.80 each with taxes, then upgraded to first on the 9:30 AM out for $77 each (seats 1A and 1B). CompHealth reimburses William's $528.80 ticket, not the upgrade. Main Cabin on the 11:59 AM home, seats 10E and 10F.</span></span><span class="n">$1,212</span></label>
   </div>
 
   <div class="day" id="g-dfw">
     <div class="dayhead"><span class="date">Dec 20 &amp; 28</span><span class="title">DFW, home and back</span><span class="lodge">pick one</span></div>
-    <label class="opt on"><input type="checkbox" id="dfw-alto" data-g="dfw" data-mode="one" data-cost="170" data-tva="0" data-short="Alto both ways" data-rec="1" checked><span class="txt"><span class="lab">Alto both ways</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">About $75–95 each way from central Dallas, no surge.</span></span><span class="n">$170</span></label>
-    <label class="opt"><input type="checkbox" id="dfw-park" data-g="dfw" data-mode="one" data-cost="240" data-tva="0" data-short="Drive and park at DFW, 8 days"><span class="txt"><span class="lab">Drive and park at DFW, 8 days</span><span class="badge b-est">est</span><span class="det">About $30 a day in terminal parking.</span></span><span class="n">$240</span></label>
+    <label class="opt on"><input type="checkbox" id="dfw-alto" data-g="dfw" data-mode="one" data-cost="170" data-tva="170" data-short="Alto both ways" data-rec="1" checked><span class="txt"><span class="lab">Alto both ways</span><span class="badge b-ch">CompHealth</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">About $75–95 each way from central Dallas, no surge. CompHealth reimburses rides to and from the airport.</span></span><span class="n">$170</span></label>
+    <label class="opt"><input type="checkbox" id="dfw-park" data-g="dfw" data-mode="one" data-cost="240" data-tva="240" data-short="Drive and park at DFW, 8 days"><span class="txt"><span class="lab">Drive and park at DFW, 8 days</span><span class="badge b-ch">CompHealth</span><span class="badge b-est">est</span><span class="det">About $30 a day in terminal parking; CompHealth reimburses airport parking up to the economy-lot rate.</span></span><span class="n">$240</span></label>
   </div>
 
   <div class="day" id="g-car">
     <div class="dayhead"><span class="date">Dec 20 – 28</span><span class="title">Rental car, MEM to MEM</span><span class="lodge">pick one</span></div>
     <div class="gintro">Eight days, picked up and returned at Memphis airport, plus fuel for about 450 miles.</div>
-    <label class="opt booked on"><input type="checkbox" id="car-avis" data-g="car" data-mode="one" data-cost="630" data-tva="0" data-short="Avis standard SUV (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Avis standard SUV</span><span class="badge b-book">booked</span><span class="det">Prepaid $569.72 with taxes and fees: pick up at MEM Sun 11:30 AM, return Mon Dec 28 10:00 AM, unlimited miles. Plus about $60 of fuel.</span></span><span class="n">$630</span></label>
+    <label class="opt booked on"><input type="checkbox" id="car-avis" data-g="car" data-mode="one" data-cost="630" data-tva="630" data-short="Avis standard SUV (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Avis standard SUV</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">booked</span><span class="det">Prepaid $569.72 with taxes and fees: pick up at MEM Sun 11:30 AM, return Mon Dec 28 10:00 AM, unlimited miles. Plus about $60 of fuel. CompHealth reimburses the car and the fuel.</span></span><span class="n">$630</span></label>
   </div>
 
   <div class="day" id="g-mem">
@@ -197,7 +201,7 @@
 
   <div class="day" id="g-tup">
     <div class="dayhead"><span class="date">Dec 23 – 28</span><span class="title">Tupelo, 5 nights</span><span class="lodge">booked</span></div>
-        <label class="opt booked on"><input type="checkbox" id="tup-booked" data-g="tup" data-mode="one" data-cost="1689.91" data-tva="0" data-short="Hotel Tupelo, 5 nights (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Hotel Tupelo, 5 nights</span><span class="badge b-book">booked</span><span class="det">Prepaid Dec 3 for Dec 23–28: $1,546.85 for the room plus $143.06 tax. Downtown on Fairpark, five minutes from the hospital.</span></span><span class="n">$1,690</span></label>
+        <label class="opt booked on"><input type="checkbox" id="tup-booked" data-g="tup" data-mode="one" data-cost="1689.91" data-tva="1689.91" data-short="Hotel Tupelo, 5 nights (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Hotel Tupelo, 5 nights</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">booked</span><span class="det">Prepaid Dec 3 for Dec 23–28: $1,546.85 for the room plus $143.06 tax. Downtown on Fairpark, five minutes from the hospital. CompHealth reimburses all five nights.</span></span><span class="n">$1,690</span></label>
   </div>
 
   <div class="day" id="g-din">
