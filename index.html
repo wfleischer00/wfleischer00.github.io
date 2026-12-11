@@ -165,7 +165,7 @@
       route: "DFW → YYC · AA 1973",
       start: "2026-07-22", end: "2026-08-02",
       display: "Jul 22 – Aug 2", year: "2026",
-      itinerary: "rockies-2026/", budget: "rockies-2026/budget.html"
+      itinerary: "rockies-2026/", budget: "rockies-2026/budget.html", journal: "rockies-2026/journal.html"
     }
   ];
 
@@ -174,7 +174,9 @@
     var chip = status === "now" ? '<span class="chip now">In Progress</span>'
              : status === "upcoming" ? '<span class="chip upcoming">Upcoming</span>'
              : '<span class="chip past">Completed</span>';
-    return '<a class="trip" href="' + t.itinerary + '">' +
+    /* a finished trip with a journal opens to the journal; the itinerary and budget stay one tab away */
+    var href = (status === "past" && t.journal) ? t.journal : t.itinerary;
+    return '<a class="trip" href="' + href + '">' +
       '<div class="dates">' + t.display + '<br><span class="yr">' + t.year + '</span></div>' +
       '<div><div class="tname">' + t.name + '</div>' +
         '<div class="tsub">' + t.sub + '</div>' +

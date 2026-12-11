@@ -19,6 +19,7 @@
   ];
   function n(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5;}
   var today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Denver'});
+  if(today > '2026-08-02'){ location.replace('journal.html'); return; }   /* trip finished: open the journal */
   var t=n(today), best=days[0], bd=Infinity;
   days.forEach(function(x){var dist=Math.abs(n(x.d)-t); if(dist<bd){bd=dist;best=x;}});
   location.replace(best.p);
@@ -27,6 +28,6 @@
 </head>
 <body style="font-family:-apple-system,Helvetica,Arial,sans-serif;text-align:center;padding-top:60px;color:#4a635c;background:#f7f4ec">
 Opening your timeline…
-<noscript><p><a href="prewedding.html">Pre-Wedding</a> &middot; <a href="wedding.html">Wedding</a> &middot; <a href="honeymoon.html">Honeymoon</a></p></noscript>
+<noscript><p><a href="journal.html">Journal</a> &middot; <a href="prewedding.html">Pre-Wedding</a> &middot; <a href="wedding.html">Wedding</a> &middot; <a href="honeymoon.html">Honeymoon</a></p></noscript>
 </body>
 </html>
