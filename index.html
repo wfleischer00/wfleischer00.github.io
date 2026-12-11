@@ -169,7 +169,7 @@
     }
   ];
 
-  function today(){ return new Date().toISOString().slice(0,10); }
+  function today(){ var n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); }   /* local date: a trip turns over at local midnight, not UTC */
   function row(t, status){
     var chip = status === "now" ? '<span class="chip now">In Progress</span>'
              : status === "upcoming" ? '<span class="chip upcoming">Upcoming</span>'
