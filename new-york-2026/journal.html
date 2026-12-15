@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Anniversary — The New York Journal</title>
+<meta name="description" content="New York, December 10–14, 2026: Pine Bank Arch and Bow Bridge, the Rockettes, Times Square, a skate at Rockefeller Center, and dinner above the city.">
+<style>
+ /* Bodoni at its small optical size: the hairlines hold up over lights */
+ body .hero .htext h1,body .cnum,body .close .sig{font-style:italic;font-weight:600;font-variation-settings:"opsz" 18;}
+ body .kick,body .cspan,body .facts,body .nav a{font-family:"Josefin Sans",Helvetica,Arial,sans-serif;}
+ body .kick{font-size:13px;} body .cspan{font-size:12.5px;letter-spacing:.23em;} body .facts{font-size:13px;} body .nav a{font-size:13.5px;padding:8px 14px 5px;}
+ body .cnum{font-size:54px;}
+ @media (max-width:440px){ body .kick{font-size:12px;} }
+ body .links a,body footer{font-family:"Josefin Sans",Helvetica,Arial,sans-serif;} body .links a{font-size:14px;padding:9px 16px 6px;} body footer{font-size:13px;}
+ body .facts b{color:#7f6126;}                                                         /* dark enough to read at 13 px */
+ body .close .sig{font-size:min(46px,9.8vw);line-height:1.2;margin:17px 0;}              /* one line on every phone */
+ /* the skyline between chapters */
+ body .ridge{max-width:min(430px,78vw);height:38px;opacity:.85;} body .ridge path{vector-effect:non-scaling-stroke;stroke-width:1.5px;stroke-linejoin:round;}
+ /* an upright phone keeps the photo full screen: the title sits low, on the dark coats */
+ @media (max-width:760px) and (max-aspect-ratio:11/10){ body .hero .htext{bottom:max(4.5vh,26px);} }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap">
+<style>
+  :root{--ink:#1c1d26;--ink-soft:#5c5f6b;--paper:#f7f3ea;--card:#ffffff;--line:#e3dccd;--deep:#1f4a3c;--accent:#a8843f;--accent2:#8c1c2b;--tile:#ebe4d4}
+  *{box-sizing:border-box;}
+  html{background:var(--paper);}
+  body{margin:0;color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:20px;line-height:1.6;background-color:var(--paper);
+    background-image:radial-gradient(ellipse at 15% 0%, rgba(140,28,43,.06), transparent 55%), radial-gradient(ellipse at 90% 45%, rgba(31,74,60,.07), transparent 55%), url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300' viewBox='0 0 240 300'%3E%3Cg fill='none' stroke='%23b38c45' stroke-opacity='.13' stroke-width='1'%3E%3Ccircle cx='-40' cy='75' r='40'/%3E%3Ccircle cx='-40' cy='75' r='35'/%3E%3Ccircle cx='0' cy='75' r='40'/%3E%3Ccircle cx='0' cy='75' r='35'/%3E%3Ccircle cx='40' cy='75' r='40'/%3E%3Ccircle cx='40' cy='75' r='35'/%3E%3Ccircle cx='80' cy='75' r='40'/%3E%3Ccircle cx='80' cy='75' r='35'/%3E%3Ccircle cx='120' cy='75' r='40'/%3E%3Ccircle cx='120' cy='75' r='35'/%3E%3Ccircle cx='160' cy='75' r='40'/%3E%3Ccircle cx='160' cy='75' r='35'/%3E%3Ccircle cx='200' cy='75' r='40'/%3E%3Ccircle cx='200' cy='75' r='35'/%3E%3Ccircle cx='240' cy='75' r='40'/%3E%3Ccircle cx='240' cy='75' r='35'/%3E%3Ccircle cx='-20' cy='225' r='40'/%3E%3Ccircle cx='-20' cy='225' r='35'/%3E%3Ccircle cx='20' cy='225' r='40'/%3E%3Ccircle cx='20' cy='225' r='35'/%3E%3Ccircle cx='60' cy='225' r='40'/%3E%3Ccircle cx='60' cy='225' r='35'/%3E%3Ccircle cx='100' cy='225' r='40'/%3E%3Ccircle cx='100' cy='225' r='35'/%3E%3Ccircle cx='140' cy='225' r='40'/%3E%3Ccircle cx='140' cy='225' r='35'/%3E%3Ccircle cx='180' cy='225' r='40'/%3E%3Ccircle cx='180' cy='225' r='35'/%3E%3Ccircle cx='220' cy='225' r='40'/%3E%3Ccircle cx='220' cy='225' r='35'/%3E%3Ccircle cx='260' cy='225' r='40'/%3E%3Ccircle cx='260' cy='225' r='35'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed,fixed,scroll;-webkit-font-smoothing:antialiased;}
+  .hero{position:relative;height:100svh;min-height:520px;max-height:1100px;overflow:hidden;color:#fff;background:#222;}
+  @media (max-height:500px) and (orientation:landscape){ .hero{min-height:0;} }
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:drift 22s ease-out forwards;}
+  @keyframes drift{to{transform:scale(1);}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,28,.5) 0%,rgba(12,18,28,.04) 30%,rgba(12,18,28,.06) 55%,rgba(12,18,28,.5) 78%,rgba(12,18,28,.78) 100%);}
+  .nav{position:absolute;top:18px;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px;}
+  .nav a{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;letter-spacing:.03em;text-decoration:none;color:#fff;background:rgba(12,22,28,.3);
+    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  .nav a:hover{background:rgba(12,22,28,.5);} .nav a.active{background:#fff;color:var(--deep);border-color:#fff;}
+  .htext{position:absolute;left:0;right:0;bottom:max(7vh,64px);z-index:2;text-align:center;padding:0 20px;}
+  .kick{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.38em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.45);}
+  @media (max-width:440px){ .kick{font-size:11px;letter-spacing:.22em;} }
+  .htext h1{font-family:"Bodoni Moda","EB Garamond",serif;font-weight:400;font-size:min(clamp(54px,min(10vw,13vh),112px),11.5vw);line-height:1.05;margin:6px 0 2px;text-shadow:0 1px 3px rgba(0,0,0,.3),0 3px 18px rgba(0,0,0,.45);overflow-wrap:break-word;}
+  .htext .sub{font-style:italic;font-size:clamp(19px,min(2.6vw,3.4vh),26px);opacity:.95;text-shadow:0 2px 10px rgba(0,0,0,.4);}
+  .scroll{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;width:22px;height:34px;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;}
+  .scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;background:#fff;border-radius:2px;animation:sc 1.8s infinite;}
+  @keyframes sc{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+  .intro{max-width:700px;margin:70px auto 10px;text-align:center;}
+  .icrest{width:96px;height:auto;margin:0 auto 18px;display:block;filter:drop-shadow(0 4px 10px rgba(40,30,10,.18));}
+  .lead-text{font-size:clamp(23px,2.8vw,28px);font-style:italic;line-height:1.5;}
+  .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+  .facts b{color:var(--accent);font-weight:600;}
+  .chapter{margin:84px 0 20px;}
+  .chead{text-align:center;margin-bottom:26px;}
+  .cnum{display:block;font-family:"Bodoni Moda","EB Garamond",serif;font-size:44px;color:var(--accent);line-height:1;}
+  .chead h2{font-weight:500;font-size:clamp(34px,5vw,50px);line-height:1.15;margin:.34em 0 .28em;letter-spacing:.01em;}
+  .kick,.cspan,.chead h2,.htext .sub,.lead-text,.lb .cap{text-wrap:balance;}
+  .cspan{font-family:Helvetica,Arial,sans-serif;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent2);}
+  .prose{max-width:660px;margin:0 auto 34px;}
+  .prose p{margin:0 0 14px;}
+  .prose p:first-child::first-letter{float:left;font-size:4.1em;line-height:.82;padding:6px 10px 0 0;color:var(--deep);font-weight:500;}
+  /* photos */
+  figure{margin:0;cursor:zoom-in;}
+  .fr{position:relative;overflow:hidden;border-radius:5px;background:var(--tile);box-shadow:0 1px 2px rgba(40,30,10,.08),0 12px 30px -16px rgba(40,30,10,.4);}
+  .fr:focus-visible{outline:3px solid var(--deep);outline-offset:3px;}
+  .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1);}
+  figure:hover .fr img{transform:scale(1.025);}
+  figcaption{font-style:italic;font-size:15.5px;line-height:1.4;color:var(--ink-soft);padding:8px 2px 0;text-wrap:balance;}
+  .lead{margin:0 auto 16px;max-width:min(100%,calc(82vh * var(--ar)));}
+  .lead .fr{aspect-ratio:var(--ar);width:100%;}
+  .lead-tall{max-width:min(100%,calc(78vh * var(--ar)));}
+  .lead figcaption{text-align:center;}
+  /* justified rows: every photo in a row shares one height and the row fills the measure */
+  .jrow{display:flex;gap:14px;margin:0 auto 14px;max-width:max(min(660px,100%),calc(var(--sum) * 500px));}
+  .jrow.duo{max-width:min(100%,calc(var(--sum) * 540px));margin-bottom:16px;}
+  @media (min-width:761px) and (max-height:500px) and (orientation:landscape){ .jrow,.jrow.duo{max-width:min(100%,calc(var(--sum) * 78vh + 42px));} }
+  .jcell{display:contents;}
+  .jr{flex:var(--g) 1 0;min-width:0;}
+  .jr .fr{aspect-ratio:var(--ar);}
+  .ridge{color:var(--accent);opacity:.55;max-width:300px;margin:64px auto 0;height:26px;}
+  .ridge svg{width:100%;height:100%;}
+  .close{text-align:center;max-width:640px;margin:70px auto 40px;}
+  .close .sig{font-family:"Bodoni Moda","EB Garamond",serif;font-size:46px;color:var(--deep);margin:8px 0;}
+  .links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .links a{font-family:Helvetica,Arial,sans-serif;font-size:13px;text-decoration:none;color:var(--deep);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;}
+  .links a:hover{border-color:var(--deep);}
+  footer{text-align:center;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:var(--ink-soft);padding:20px 20px 50px;line-height:1.7;}
+  footer a{color:var(--deep);}
+  html.lb-open,html.lb-open body{overflow:hidden;}
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(12,16,20,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:4vh 4vw;overscroll-behavior:contain;}
+  .lb.on{display:flex;}
+  .lb img{max-width:100%;max-height:84vh;object-fit:contain;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+  .lb .cap{color:#eee;font-style:italic;font-size:18px;margin-top:14px;text-align:center;max-width:760px;}
+  .lb button{position:absolute;background:rgba(12,16,20,.5);border:0;border-radius:999px;width:44px;height:44px;padding:0;line-height:44px;text-align:center;color:#fff;font-size:30px;cursor:pointer;opacity:.9;}
+  .lb button:hover,.lb button:focus-visible{opacity:1;} .lb button:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .lb .x{top:8px;right:8px;} .lb .prev{left:4px;top:50%;transform:translateY(-50%);} .lb .next{right:4px;top:50%;transform:translateY(-50%);}
+  @media (max-width:760px){
+    body{font-size:18.5px;}
+    .scroll{display:none;}
+    .jrow,.jrow.duo{flex-direction:column;gap:16px;max-width:none;margin-bottom:16px;}
+    .jcell{display:flex;gap:8px;width:100%;max-width:min(calc(var(--s) * 400px),calc(var(--s) * 78vh + 8px));margin:0 auto;}
+    .jcell.solo{max-width:min(100%,calc(var(--s) * 78vh));}
+    .jr{flex:var(--pg) 1 0;} .jr .fr{aspect-ratio:var(--par);}
+    .jcell.solo .jr{flex:1 1 0;}
+    .jcell.solo figcaption{text-align:center;}
+    figcaption{font-size:15px;}
+    .chapter{margin-top:62px;}
+  }
+  @media (max-width:760px) and (orientation:portrait){
+    .lead .fr{aspect-ratio:var(--par);} .lead,.lead-tall{max-width:none;}
+  }
+  @media (prefers-reduced-motion:reduce){ .hero img.bg{animation:none;transform:none;} .fr img{transition:none;} .scroll::after{animation:none;} }
+  .beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:52px;align-items:center;margin-bottom:26px;}
+  .beside.left figure{order:-1;}
+  .beside .prose{margin:0;max-width:none;}
+  .beside .lead,.beside .lead-tall{width:100%;margin:0;justify-self:center;max-width:min(100%,calc(84vh * var(--ar)));}
+  @media (max-width:760px){ .beside{display:block;margin-bottom:16px;} .beside .prose{margin-bottom:30px;} .beside .lead,.beside .lead-tall{margin:0 auto;} }
+  @media (max-width:760px) and (orientation:portrait){ .beside .lead,.beside .lead-tall{max-width:none;} }
+  .htext h1 br{display:none;}
+  @media (min-aspect-ratio:11/10){
+    .hero{display:flex;flex-direction:row-reverse;background:radial-gradient(60% 80% at 78% 60%,rgba(201,120,110,.30),rgba(201,120,110,0) 70%),url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300' viewBox='0 0 240 300'%3E%3Cg fill='none' stroke='%23d8b26a' stroke-opacity='.11' stroke-width='1'%3E%3Ccircle cx='-40' cy='75' r='40'/%3E%3Ccircle cx='-40' cy='75' r='35'/%3E%3Ccircle cx='0' cy='75' r='40'/%3E%3Ccircle cx='0' cy='75' r='35'/%3E%3Ccircle cx='40' cy='75' r='40'/%3E%3Ccircle cx='40' cy='75' r='35'/%3E%3Ccircle cx='80' cy='75' r='40'/%3E%3Ccircle cx='80' cy='75' r='35'/%3E%3Ccircle cx='120' cy='75' r='40'/%3E%3Ccircle cx='120' cy='75' r='35'/%3E%3Ccircle cx='160' cy='75' r='40'/%3E%3Ccircle cx='160' cy='75' r='35'/%3E%3Ccircle cx='200' cy='75' r='40'/%3E%3Ccircle cx='200' cy='75' r='35'/%3E%3Ccircle cx='240' cy='75' r='40'/%3E%3Ccircle cx='240' cy='75' r='35'/%3E%3Ccircle cx='-20' cy='225' r='40'/%3E%3Ccircle cx='-20' cy='225' r='35'/%3E%3Ccircle cx='20' cy='225' r='40'/%3E%3Ccircle cx='20' cy='225' r='35'/%3E%3Ccircle cx='60' cy='225' r='40'/%3E%3Ccircle cx='60' cy='225' r='35'/%3E%3Ccircle cx='100' cy='225' r='40'/%3E%3Ccircle cx='100' cy='225' r='35'/%3E%3Ccircle cx='140' cy='225' r='40'/%3E%3Ccircle cx='140' cy='225' r='35'/%3E%3Ccircle cx='180' cy='225' r='40'/%3E%3Ccircle cx='180' cy='225' r='35'/%3E%3Ccircle cx='220' cy='225' r='40'/%3E%3Ccircle cx='220' cy='225' r='35'/%3E%3Ccircle cx='260' cy='225' r='40'/%3E%3Ccircle cx='260' cy='225' r='35'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(120deg,#0b0e20 0%,#12152e 55%,#1a1b38 100%);}
+    .hero img.bg{position:relative;inset:auto;flex:none;width:auto;height:100%;aspect-ratio:1800/2400;transform:none;animation:none;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) 5%,rgba(0,0,0,.34) 12%,rgba(0,0,0,.74) 21%,#000 31%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) 5%,rgba(0,0,0,.34) 12%,rgba(0,0,0,.74) 21%,#000 31%);}
+    .hero::after{background:none;}
+    .htext{position:relative;left:auto;right:auto;bottom:auto;flex:1 1 0;min-width:0;align-self:center;text-align:left;padding:3vh 0 0 6vw;margin-right:-5vh;}
+    .htext h1{white-space:nowrap;font-size:min(8.6vw,19vh,calc((94vw - 70.0svh) / 5.45));line-height:.98;margin:.14em 0 .16em;}
+    .htext h1 br{display:inline;}
+    .nav{justify-content:flex-start;padding-left:6vw;}
+    .scroll{left:calc(6vw + 11px);}
+  }
+  @media (max-width:500px) and (orientation:portrait){ .jcell.solo{max-width:none;} }                 /* a single photo runs the whole column */
+  .lb{background:#0c1014;} .lb img{max-height:min(84vh,calc(100dvh - 8vh - 48px));}                     /* dvh: the height that is really visible */
+</style>
+</head>
+<body>
+  <header class="hero">
+    <img class="bg" src="journal/p332.jpg" width="1800" height="2400" alt="William and Elissa stand close together at the edge of the rink at Rockefeller Center, her hand on his chest, with the whole lit Christmas tree and its star behind them." style="object-position:50% 34%">
+    <nav class="nav"><a href="../">⌂ Trips</a><a href="journal.html" class="active">Journal</a><a href="index.html">Itinerary</a><a href="budget.html">Budget</a></nav>
+    <div class="htext"><div class="kick">New York City · Christmas 2026</div><h1>The <br>Anniversary</h1><div class="sub">Back to Pine Bank Arch, where it began</div></div>
+    <div class="scroll" aria-hidden="true"></div>
+  </header>
+  <main class="wrap">
+    <div class="intro"><div class="lead-text">Four nights in New York, two weeks before Christmas: the arch again, lights on nearly everything, and our own turn on the ice under the tree.</div><div class="facts"><span><b>December 10–14</b></span><span>Central Park · Midtown · the Met</span><span>At the Park Lane</span></div></div>
+
+  <section class="chapter">
+    <div class="chead"><span class="cnum">1</span><h2>Back to the Arch</h2><div class="cspan">Central Park · December 11</div></div>
+    <div class="prose"><p>On our first morning we walked into Central Park to see Pine Bank Arch, where we got engaged. It was behind a black fence, closed for restoration. We took our picture with the sign, and Elissa presented the arch anyway.</p><p>From there we wandered up past Sheep Meadow to the Lake, the last leaves still gold, and traded places at the railing on Bow Bridge.</p></div>
+    <figure class="lead" data-i="0" style="--ar:1.4995;--par:1.4995;--g:149.95;--pg:149.95"><div class="fr" role="button" tabindex="0" aria-label="View larger: Elissa, in a camel coat and plaid scarf, stands on a leaf-covered path with both arms flung wide in front of a long black construction fence, with autumn trees and tall towers behind her."><img src="journal/p012.jpg" width="1600" height="1067" loading="lazy" alt="Elissa, in a camel coat and plaid scarf, stands on a leaf-covered path with both arms flung wide in front of a long black construction fence, with autumn trees and tall towers behind her." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Ta-da! The arch is back there somewhere</figcaption></figure><div class="jrow" style="--sum:2.2495"><div class="jcell solo" style="--s:0.7500"><figure class="jr" data-i="1" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: Elissa and William smile in a close selfie in front of a black fence, with a Pinebank Arch restoration sign between them and fallen leaves on the ground."><img src="journal/p011.jpg" width="1200" height="1600" loading="lazy" alt="Elissa and William smile in a close selfie in front of a black fence, with a Pinebank Arch restoration sign between them and fallen leaves on the ground." style="object-position:50% 50%"></div><figcaption aria-hidden="true">As close as we could get</figcaption></figure></div><div class="jcell solo" style="--s:1.4995"><figure class="jr" data-i="2" style="--ar:1.4995;--par:1.4995;--g:149.95;--pg:149.95"><div class="fr" role="button" tabindex="0" aria-label="View larger: Elissa, in profile in a camel coat and plaid scarf, looks out from Bow Bridge over the Lake, where a glass tower is reflected in the water."><img src="journal/p089.jpg" width="1600" height="1067" loading="lazy" alt="Elissa, in profile in a camel coat and plaid scarf, looks out from Bow Bridge over the Lake, where a glass tower is reflected in the water." style="object-position:50% 50%"></div><figcaption aria-hidden="true">A quiet minute on Bow Bridge</figcaption></figure></div></div><div class="jrow" style="--sum:2.0844"><div class="jcell" style="--s:1.4169"><figure class="jr" data-i="3" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: William, in profile and holding a camera, looks across the rippling blue Lake, with Bow Bridge and a big bare tree behind him."><img src="journal/p046.jpg" width="1200" height="1600" loading="lazy" alt="William, in profile and holding a camera, looks across the rippling blue Lake, with Bow Bridge and a big bare tree behind him." style="object-position:50% 50%"></div><figcaption aria-hidden="true">William and the Lake, camera ready</figcaption></figure><figure class="jr" data-i="4" style="--ar:0.6669;--par:0.6669;--g:66.69;--pg:66.69"><div class="fr" role="button" tabindex="0" aria-label="View larger: Elissa leans on the cast-iron railing of Bow Bridge, smiling with one heel lifted, with the Lake and the towers of Central Park West behind her."><img src="journal/p110.jpg" width="1067" height="1600" loading="lazy" alt="Elissa leans on the cast-iron railing of Bow Bridge, smiling with one heel lifted, with the Lake and the towers of Central Park West behind her." style="object-position:50% 50%"></div><figcaption aria-hidden="true">One heel up, with the San Remo behind</figcaption></figure></div><div class="jcell solo" style="--s:0.6675"><figure class="jr" data-i="5" style="--ar:0.6675;--par:0.6675;--g:66.75;--pg:66.75"><div class="fr" role="button" tabindex="0" aria-label="View larger: Elissa, hands in her coat pockets, smiles up at a green lamppost banner that reads: Central Park has become the love of my life."><img src="journal/p122.jpg" width="1068" height="1600" loading="lazy" alt="Elissa, hands in her coat pockets, smiles up at a green lamppost banner that reads: Central Park has become the love of my life." style="object-position:50% 50%"></div><figcaption aria-hidden="true">A love letter on a lamppost</figcaption></figure></div></div>
+  </section>
+  <div class="ridge" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 38 L34 38 L34 30 L52 30 L52 25 L70 25 L70 33 L92 33 L92 21 L104 21 L104 16 L112 16 L112 21 L124 21 L124 31 L146 31 L146 24 L166 24 L166 34 L188 34 L188 27 L206 27 L206 19 L222 19 L222 31 L244 31 L244 22 L262 22 L262 14 L276 14 L276 9 L288 9 L288 6 L297 6 L300 0 L303 6 L312 6 L312 9 L324 9 L324 14 L338 14 L338 22 L356 22 L356 33 L378 33 L378 26 L396 26 L396 18 Q402 8 408 4 L410 0 L412 4 Q418 8 424 18 L424 29 L446 29 L446 22 L464 22 L464 34 L486 34 L486 27 L506 27 L506 32 L530 32 L530 24 L548 24 L548 35 L572 35 L572 38 L600 38" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
+  <section class="chapter">
+    <div class="chead"><span class="cnum">2</span><h2>A Bird, a Banquet, a Red Curtain</h2><div class="cspan">Fifth Avenue · Radio City · December 11</div></div>
+    <div class="prose"><p>By early afternoon we had dressed up and gone over to Tiffany’s Landmark, where we raised a glass upstairs and then stepped out onto the terrace. A giant glittering bird was waiting there, with Central Park behind it.</p><p>At Bergdorf Goodman, an entire Christmas dinner had been made out of felt, right down to the smiling mashed potatoes. Our own dinner was at Avra, early enough to reach Radio City while most of the seats were still empty. Then came the Rockettes, the tree at Rockefeller Center, and the lights dancing on the front of Saks.</p></div>
+    <figure class="lead" data-i="6" style="--ar:1.3201;--par:1.3201;--g:132.01;--pg:132.01"><div class="fr" role="button" tabindex="0" aria-label="View larger: William, in a blue blazer, and Elissa, in a burgundy top, stand close together on a terrace beneath a giant glittering bird sculpture, with Midtown buildings behind them and Central Park on the horizon."><img src="journal/p156.jpg" width="1600" height="1212" loading="lazy" alt="William, in a blue blazer, and Elissa, in a burgundy top, stand close together on a terrace beneath a giant glittering bird sculpture, with Midtown buildings behind them and Central Park on the horizon." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Under the wing of a very large bird</figcaption></figure><div class="jrow" style="--sum:2.2500"><div class="jcell" style="--s:1.5000"><figure class="jr" data-i="7" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: Elissa and William smile over two glasses by a window, with the glittering bird sculpture and the Plaza Hotel behind them."><img src="journal/p136.jpg" width="1200" height="1600" loading="lazy" alt="Elissa and William smile over two glasses by a window, with the glittering bird sculpture and the Plaza Hotel behind them." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Cheers, with the Plaza in the window</figcaption></figure><figure class="jr" data-i="8" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: A Christmas banquet made entirely of stitched felt, with a shrimp tower, a silver fish, a pecan pie, a roast bird, and holly beneath a gold candelabra."><img src="journal/p172.jpg" width="1200" height="1600" loading="lazy" alt="A Christmas banquet made entirely of stitched felt, with a shrimp tower, a silver fish, a pecan pie, a roast bird, and holly beneath a gold candelabra." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Every bite of it felt</figcaption></figure></div><div class="jcell solo" style="--s:0.7500"><figure class="jr" data-i="9" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: The auditorium of Radio City Music Hall before the show, with glowing orange arches over a closed red curtain and rows of mostly empty seats."><img src="journal/p182.jpg" width="1200" height="1600" loading="lazy" alt="The auditorium of Radio City Music Hall before the show, with glowing orange arches over a closed red curtain and rows of mostly empty seats." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Radio City, before the curtain</figcaption></figure></div></div>
+  </section>
+  <div class="ridge" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 38 L34 38 L34 30 L52 30 L52 25 L70 25 L70 33 L92 33 L92 21 L104 21 L104 16 L112 16 L112 21 L124 21 L124 31 L146 31 L146 24 L166 24 L166 34 L188 34 L188 27 L206 27 L206 19 L222 19 L222 31 L244 31 L244 22 L262 22 L262 14 L276 14 L276 9 L288 9 L288 6 L297 6 L300 0 L303 6 L312 6 L312 9 L324 9 L324 14 L338 14 L338 22 L356 22 L356 33 L378 33 L378 26 L396 26 L396 18 Q402 8 408 4 L410 0 L412 4 Q418 8 424 18 L424 29 L446 29 L446 22 L464 22 L464 34 L486 34 L486 27 L506 27 L506 32 L530 32 L530 24 L548 24 L548 35 L572 35 L572 38 L600 38" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
+  <section class="chapter">
+    <div class="beside right"><div class="btext"><div class="chead"><span class="cnum">3</span><h2>The One With Times Square</h2><div class="cspan">Midtown · December 12</div></div>
+    <div class="prose"><p>Saturday morning found us on an orange velvet couch at the Central Perk Coffeehouse, under a neon sign that leaves you to finish the sentence.</p><p>We went on to Broadway’s billboards, coffee at Jake’s, and the Winter Village at Bryant Park. At the New York Public Library we saw one of the original copies of the Bill of Rights, and then the real Winnie-the-Pooh, with Tigger, Kanga, Piglet, and Eeyore beside him. After all that, we headed to Rockefeller Center and sat down to lunch at Jupiter.</p></div></div><figure class="lead lead-tall" data-i="10" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: Elissa and William sit close together, holding hands, on an orange velvet sofa under a neon sign that reads The One With, beside a small lit Christmas tree."><img src="journal/p206.jpg" width="1200" height="1600" loading="lazy" alt="Elissa and William sit close together, holding hands, on an orange velvet sofa under a neon sign that reads The One With, beside a small lit Christmas tree." style="object-position:50% 50%"></div><figcaption aria-hidden="true">The one with the two of us</figcaption></figure></div>
+    <div class="jrow" style="--sum:1.5000"><div class="jcell" style="--s:1.5000"><figure class="jr" data-i="11" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: William and Elissa smile in a selfie in Times Square, with Broadway billboards and tall glass towers rising behind them."><img src="journal/p211.jpg" width="1200" height="1600" loading="lazy" alt="William and Elissa smile in a selfie in Times Square, with Broadway billboards and tall glass towers rising behind them." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Broadway over our shoulders</figcaption></figure><figure class="jr" data-i="12" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: The original Winnie-the-Pooh, Tigger, Kanga, Piglet, and Eeyore toys in a tall glass case, in front of a lit line drawing of Pooh and Piglet walking."><img src="journal/p255.jpg" width="1200" height="1600" loading="lazy" alt="The original Winnie-the-Pooh, Tigger, Kanga, Piglet, and Eeyore toys in a tall glass case, in front of a lit line drawing of Pooh and Piglet walking." style="object-position:50% 50%"></div><figcaption aria-hidden="true">The original Pooh, and company</figcaption></figure></div></div>
+  </section>
+  <div class="ridge" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 38 L34 38 L34 30 L52 30 L52 25 L70 25 L70 33 L92 33 L92 21 L104 21 L104 16 L112 16 L112 21 L124 21 L124 31 L146 31 L146 24 L166 24 L166 34 L188 34 L188 27 L206 27 L206 19 L222 19 L222 31 L244 31 L244 22 L262 22 L262 14 L276 14 L276 9 L288 9 L288 6 L297 6 L300 0 L303 6 L312 6 L312 9 L324 9 L324 14 L338 14 L338 22 L356 22 L356 33 L378 33 L378 26 L396 26 L396 18 Q402 8 408 4 L410 0 L412 4 Q418 8 424 18 L424 29 L446 29 L446 22 L464 22 L464 34 L486 34 L486 27 L506 27 L506 32 L530 32 L530 24 L548 24 L548 35 L572 35 L572 38 L600 38" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
+  <section class="chapter">
+    <div class="beside left"><div class="btext"><div class="chead"><span class="cnum">4</span><h2>Anniversary on Ice</h2><div class="cspan">Rockefeller Center · December 12</div></div>
+    <div class="prose"><p>At Mastro’s that night, dessert arrived with a candle and “Happy Anniversary” written around the plate in chocolate.</p><p>Then we went back to Rockefeller Center for the part we had been waiting for. We watched the skaters from the rail for a while, buckled on our skates, and went out onto the ice in our dinner clothes, with Prometheus shining beside us and the whole tree standing over him.</p></div></div><figure class="lead lead-tall" data-i="13" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: Looking up at night at the golden Prometheus statue and its fountains, with the full Rockefeller Center Christmas tree and 30 Rockefeller Plaza rising behind it into a dark blue sky."><img src="journal/p346.jpg" width="1200" height="1600" loading="lazy" alt="Looking up at night at the golden Prometheus statue and its fountains, with the full Rockefeller Center Christmas tree and 30 Rockefeller Plaza rising behind it into a dark blue sky." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Looking up from the ice</figcaption></figure></div>
+    <div class="jrow" style="--sum:1.5000"><div class="jcell" style="--s:1.5000"><figure class="jr" data-i="14" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: William smiles behind a warm butter cake with ice cream and one lit candle, on a white plate with Happy Anniversary written on it in chocolate."><img src="journal/p302.jpg" width="1200" height="1600" loading="lazy" alt="William smiles behind a warm butter cake with ice cream and one lit candle, on a white plate with Happy Anniversary written on it in chocolate." style="object-position:50% 50%"></div><figcaption aria-hidden="true">William, by the light of one butter cake</figcaption></figure><figure class="jr" data-i="15" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: William and Elissa stand together on the ice in black skates, her hand on his chest and one foot kicked back, in front of the golden Prometheus statue and its fountains."><img src="journal/p342.jpg" width="1200" height="1600" loading="lazy" alt="William and Elissa stand together on the ice in black skates, her hand on his chest and one foot kicked back, in front of the golden Prometheus statue and its fountains." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Both still upright</figcaption></figure></div></div>
+  </section>
+  <div class="ridge" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 38 L34 38 L34 30 L52 30 L52 25 L70 25 L70 33 L92 33 L92 21 L104 21 L104 16 L112 16 L112 21 L124 21 L124 31 L146 31 L146 24 L166 24 L166 34 L188 34 L188 27 L206 27 L206 19 L222 19 L222 31 L244 31 L244 22 L262 22 L262 14 L276 14 L276 9 L288 9 L288 6 L297 6 L300 0 L303 6 L312 6 L312 9 L324 9 L324 14 L338 14 L338 22 L356 22 L356 33 L378 33 L378 26 L396 26 L396 18 Q402 8 408 4 L410 0 L412 4 Q418 8 424 18 L424 29 L446 29 L446 22 L464 22 L464 34 L486 34 L486 27 L506 27 L506 32 L530 32 L530 24 L548 24 L548 35 L572 35 L572 38 L600 38" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
+  <section class="chapter">
+    <div class="chead"><span class="cnum">5</span><h2>Uptown, Then Up</h2><div class="cspan">The Met · One Vanderbilt · December 13–14</div></div>
+    <div class="prose"><p>Sunday came up clear and blue. From the Pond we walked on, past Balto and Alice, to the Met, where angels hang over a whole Neapolitan village at the foot of the Christmas tree. On an Upper East Side block not far away, somebody had decorated the front steps and just kept going.</p><p>The day went up from there: late-afternoon drinks at The Campbell in Grand Central, then dinner on the 55th floor, with the Empire State Building lit just beyond our table. On Monday, before the flight home, we went back into the park once more. Bethesda Fountain had a fence of its own. We took the picture anyway.</p></div>
+    <figure class="lead" data-i="16" style="--ar:1.4995;--par:1.4995;--g:149.95;--pg:149.95"><div class="fr" role="button" tabindex="0" aria-label="View larger: The stone arch of Gapstow Bridge and its reflection form an eye shape on the still blue Pond, framed by bare winter trees."><img src="journal/p378.jpg" width="1600" height="1067" loading="lazy" alt="The stone arch of Gapstow Bridge and its reflection form an eye shape on the still blue Pond, framed by bare winter trees." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Gapstow Bridge, twice</figcaption></figure><div class="jrow" style="--sum:2.2495"><div class="jcell solo" style="--s:1.4995"><figure class="jr" data-i="17" style="--ar:1.4995;--par:1.4995;--g:149.95;--pg:149.95"><div class="fr" role="button" tabindex="0" aria-label="View larger: A spotlit Neapolitan nativity scene at the Metropolitan Museum, with kings, horses, shepherds, and sheep on mossy rocks beneath hanging angels in a dark hall."><img src="journal/p422.jpg" width="1600" height="1067" loading="lazy" alt="A spotlit Neapolitan nativity scene at the Metropolitan Museum, with kings, horses, shepherds, and sheep on mossy rocks beneath hanging angels in a dark hall." style="object-position:50% 50%"></div><figcaption aria-hidden="true">The sheep got the front row</figcaption></figure></div><div class="jcell solo" style="--s:0.7500"><figure class="jr" data-i="18" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: The front steps of a red-brick house, with jewel-colored ornaments piled over the railings and around the door, a decorated tree in the doorway, a gold menorah, gingerbread figures, and a giant checkered ornament."><img src="journal/p461.jpg" width="1200" height="1600" loading="lazy" alt="The front steps of a red-brick house, with jewel-colored ornaments piled over the railings and around the door, a decorated tree in the doorway, a gold menorah, gingerbread figures, and a giant checkered ornament." style="object-position:50% 50%"></div><figcaption aria-hidden="true">The stoop that Christmas swallowed</figcaption></figure></div></div><div class="jrow" style="--sum:1.5000"><div class="jcell" style="--s:1.5000"><figure class="jr" data-i="19" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: Elissa and William smile with glasses of red wine at a window table high above Manhattan, with the lit Empire State Building and the city lights behind them."><img src="journal/p480.jpg" width="1200" height="1600" loading="lazy" alt="Elissa and William smile with glasses of red wine at a window table high above Manhattan, with the lit Empire State Building and the city lights behind them." style="object-position:50% 50%"></div><figcaption aria-hidden="true">Red wine, and the whole city switched on</figcaption></figure><figure class="jr" data-i="20" style="--ar:0.7500;--par:0.7500;--g:75.00;--pg:75.00"><div class="fr" role="button" tabindex="0" aria-label="View larger: William and Elissa smile cheek to cheek above Bethesda Terrace, with the angel fountain behind construction barriers and bare woods under a gray sky."><img src="journal/p504.jpg" width="1200" height="1600" loading="lazy" alt="William and Elissa smile cheek to cheek above Bethesda Terrace, with the angel fountain behind construction barriers and bare woods under a gray sky." style="object-position:50% 50%"></div><figcaption aria-hidden="true">One last morning, at Bethesda Terrace</figcaption></figure></div></div>
+  </section>
+  <div class="ridge" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 38 L34 38 L34 30 L52 30 L52 25 L70 25 L70 33 L92 33 L92 21 L104 21 L104 16 L112 16 L112 21 L124 21 L124 31 L146 31 L146 24 L166 24 L166 34 L188 34 L188 27 L206 27 L206 19 L222 19 L222 31 L244 31 L244 22 L262 22 L262 14 L276 14 L276 9 L288 9 L288 6 L297 6 L300 0 L303 6 L312 6 L312 9 L324 9 L324 14 L338 14 L338 22 L356 22 L356 33 L378 33 L378 26 L396 26 L396 18 Q402 8 408 4 L410 0 L412 4 Q418 8 424 18 L424 29 L446 29 L446 22 L464 22 L464 34 L486 34 L486 27 L506 27 L506 32 L530 32 L530 24 L548 24 L548 35 L572 35 L572 38 L600 38" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
+    <div class="close"><div class="lead-text" style="font-size:22px">An arch behind a fence, one candle, a table above the city, and a tree above the ice. We’ll come back when the fence comes down.</div><div class="sig">Happy anniversary</div><div class="links"><a href="index.html">The itinerary</a><a href="budget.html">The budget</a><a href="../">All trips</a></div></div>
+  </main>
+  <footer>From our phones and camera · <a href="../">← All trips</a></footer>
+  <div class="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="x" aria-label="Close">×</button><button class="prev" aria-label="Previous photo">‹</button><button class="next" aria-label="Next photo">›</button>
+    <img alt=""><div class="cap"></div>
+  </div>
+<script>
+(function(){
+  var G = [{"src": "journal/p012.jpg", "cap": "Ta-da! The arch is back there somewhere"}, {"src": "journal/p011.jpg", "cap": "As close as we could get"}, {"src": "journal/p089.jpg", "cap": "A quiet minute on Bow Bridge"}, {"src": "journal/p046.jpg", "cap": "William and the Lake, camera ready"}, {"src": "journal/p110.jpg", "cap": "One heel up, with the San Remo behind"}, {"src": "journal/p122.jpg", "cap": "A love letter on a lamppost"}, {"src": "journal/p156.jpg", "cap": "Under the wing of a very large bird"}, {"src": "journal/p136.jpg", "cap": "Cheers, with the Plaza in the window"}, {"src": "journal/p172.jpg", "cap": "Every bite of it felt"}, {"src": "journal/p182.jpg", "cap": "Radio City, before the curtain"}, {"src": "journal/p206.jpg", "cap": "The one with the two of us"}, {"src": "journal/p211.jpg", "cap": "Broadway over our shoulders"}, {"src": "journal/p255.jpg", "cap": "The original Pooh, and company"}, {"src": "journal/p346.jpg", "cap": "Looking up from the ice"}, {"src": "journal/p302.jpg", "cap": "William, by the light of one butter cake"}, {"src": "journal/p342.jpg", "cap": "Both still upright"}, {"src": "journal/p378.jpg", "cap": "Gapstow Bridge, twice"}, {"src": "journal/p422.jpg", "cap": "The sheep got the front row"}, {"src": "journal/p461.jpg", "cap": "The stoop that Christmas swallowed"}, {"src": "journal/p480.jpg", "cap": "Red wine, and the whole city switched on"}, {"src": "journal/p504.jpg", "cap": "One last morning, at Bethesda Terrace"}];
+  var lb = document.querySelector('.lb'), im = lb.querySelector('img'), cap = lb.querySelector('.cap'), root = document.documentElement;
+  var bx = lb.querySelector('.x'), bp = lb.querySelector('.prev'), bn = lb.querySelector('.next');
+  var i = 0, opener = null, pushed = false;
+  function isOn(){ return lb.classList.contains('on'); }
+  function show(k){
+    i = (k + G.length) % G.length; im.src = G[i].src; im.alt = G[i].cap; cap.textContent = G[i].cap;
+    if (isOn()) return;
+    opener = document.activeElement; lb.classList.add('on'); root.classList.add('lb-open');
+    try { history.pushState({lb: 1}, ''); pushed = true; } catch (e) {}   // the phone's Back button closes the viewer
+    bx.focus();
+  }
+  function shut(){
+    lb.classList.remove('on'); root.classList.remove('lb-open');
+    if (opener && opener.focus) opener.focus({preventScroll: true});
+    opener = null;
+  }
+  function hide(){
+    if (!isOn()) return;
+    shut();
+    if (pushed) { pushed = false; history.back(); }
+  }
+  window.addEventListener('popstate', function(){ if (pushed) { pushed = false; shut(); } });
+  document.querySelectorAll('figure[data-i]').forEach(function(f){
+    f.addEventListener('click', function(){ show(+f.dataset.i); });
+    f.querySelector('.fr').addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(+f.dataset.i); }
+    });
+  });
+  bx.onclick = function(e){ e.stopPropagation(); hide(); };
+  bp.onclick = function(e){ e.stopPropagation(); show(i - 1); };
+  bn.onclick = function(e){ e.stopPropagation(); show(i + 1); };
+  lb.addEventListener('click', function(e){ if (e.target === lb) hide(); });
+  document.addEventListener('keydown', function(e){
+    if (!isOn()) return;
+    if (e.key === 'Escape') hide();
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+    else if (e.key === 'Tab') {                       // keep focus inside the viewer
+      var f = [bx, bp, bn], k = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function(e){ sx = (e.touches.length > 1 || (window.visualViewport && visualViewport.scale > 1.01)) ? null : e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); sx = null; });
+})();
+</script>
+</body>
+</html>
