@@ -221,9 +221,8 @@
   </div>
 
   <div class="day" id="g-gl">
-    <div class="dayhead"><span class="date">Mon Dec 21</span><span class="title">Graceland</span><span class="lodge">pick one</span></div>
-    <label class="opt on"><input type="checkbox" id="gl-uvip" data-g="gl" data-mode="one" data-cost="480" data-tva="0" data-short="Ultimate VIP tour, both of you" data-rec="1" checked><span class="txt"><span class="lab">Ultimate VIP tour, both of you</span><span class="badge b-rec">pick</span><span class="det">$240 each: guided mansion tour, the planes and the museum complex, lunch in the VIP lounge.</span></span><span class="n">$480</span></label>
-    <label class="opt"><input type="checkbox" id="gl-exp" data-g="gl" data-mode="one" data-cost="170" data-tva="0" data-short="Elvis Experience, both of you"><span class="txt"><span class="lab">Elvis Experience, both of you</span><span class="det">$85 each, self-guided.</span></span><span class="n">$170</span></label>
+    <div class="dayhead"><span class="date">Mon Dec 21</span><span class="title">Graceland</span><span class="lodge">to book</span></div>
+    <label class="opt on"><input type="checkbox" id="gl-exp" data-g="gl" data-mode="one" data-cost="170" data-tva="0" data-short="Elvis Experience, both of you" data-rec="1" checked><span class="txt"><span class="lab">Elvis Experience, both of you</span><span class="badge b-rec">pick</span><span class="det">$85 each, self-guided: the mansion, the museum complex and the planes.</span></span><span class="n">$170</span></label>
   </div>
 
   <div class="day" id="g-see">
@@ -234,7 +233,7 @@
 
   <div class="day" id="g-meals">
     <div class="dayhead"><span class="date">Dec 20 – 28</span><span class="title">Breakfasts and lunches</span><span class="lodge">estimate</span></div>
-    <label class="opt on"><input type="checkbox" id="meals-est" data-g="meals" data-mode="one" data-cost="700" data-tva="0" data-short="Eight days of breakfasts, lunches and coffee" data-rec="1" checked><span class="txt"><span class="lab">Eight days of breakfasts, lunches and coffee</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Hotel breakfasts, Graceland lunch is included with the VIP tour.</span></span><span class="n">$700</span></label>
+    <label class="opt on"><input type="checkbox" id="meals-est" data-g="meals" data-mode="one" data-cost="700" data-tva="0" data-short="Eight days of breakfasts, lunches and coffee" data-rec="1" checked><span class="txt"><span class="lab">Eight days of breakfasts, lunches and coffee</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Hotel breakfasts and casual lunches.</span></span><span class="n">$700</span></label>
   </div>
 
   <div class="day" id="g-spa">
@@ -248,7 +247,7 @@
   </div>
 <script>
 (function(){
-  var KEY='memphis2026-budget-v1';
+  var KEY='memphis2026-budget-v2';
   var boxes=[].slice.call(document.querySelectorAll('input[data-g]'));
   function fmt(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(boxes.filter(function(b){return b.checked;}).map(function(b){return b.id;}))); }catch(e){} }
