@@ -209,8 +209,8 @@
     <div class="dayhead"><span class="date">Dec 20 – 26</span><span class="title">The booked-ahead dinners</span><span class="lodge">tick each</span></div>
     <div class="gintro">Estimates for two with wine, tax and tip.</div>
     <label class="opt booked on"><input type="checkbox" id="din-cp" data-g="din" data-mode="many" data-cost="450" data-tva="0" data-short="Chez Philippe, Sun 6:30" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Chez Philippe, Sun 6:30</span><span class="badge b-book">booked</span><span class="badge b-est">est</span><span class="det">The Peabody's French dining room. Reserved for two; the bill is an estimate.</span></span><span class="n">$450</span></label>
-    <label class="opt on"><input type="checkbox" id="din-ff" data-g="din" data-mode="many" data-cost="300" data-tva="0" data-short="Folk's Folly, Mon" data-rec="1" checked><span class="txt"><span class="lab">Folk's Folly, Mon</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Prime steakhouse.</span></span><span class="n">$300</span></label>
-    <label class="opt on"><input type="checkbox" id="din-am" data-g="din" data-mode="many" data-cost="250" data-tva="0" data-short="Catherine &amp; Mary's, Tue" data-rec="1" checked><span class="txt"><span class="lab">Catherine &amp; Mary's, Tue</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Italian on South Main, before the show.</span></span><span class="n">$250</span></label>
+    <label class="opt on"><input type="checkbox" id="din-cm" data-g="din" data-mode="many" data-cost="250" data-tva="0" data-short="Catherine &amp; Mary's, Mon" data-rec="1" checked><span class="txt"><span class="lab">Catherine &amp; Mary's, Mon</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Italian on South Main.</span></span><span class="n">$250</span></label>
+    <label class="opt on"><input type="checkbox" id="din-fs" data-g="din" data-mode="many" data-cost="250" data-tva="0" data-short="Felicia Suzanne's, Tue" data-rec="1" checked><span class="txt"><span class="lab">Felicia Suzanne's, Tue</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Southern cooking on South Main, before the show.</span></span><span class="n">$250</span></label>
     <label class="opt on"><input type="checkbox" id="din-wd" data-g="din" data-mode="many" data-cost="220" data-tva="0" data-short="Woody's, Wed" data-rec="1" checked><span class="txt"><span class="lab">Woody's, Wed</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Tupelo steakhouse.</span></span><span class="n">$220</span></label>
     <label class="opt on"><input type="checkbox" id="din-ph" data-g="din" data-mode="many" data-cost="220" data-tva="0" data-short="Park Heights, Sat" data-rec="1" checked><span class="txt"><span class="lab">Park Heights, Sat</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">Tupelo's best-reviewed dining room.</span></span><span class="n">$220</span></label>
   </div>
@@ -248,7 +248,7 @@
   </div>
 <script>
 (function(){
-  var KEY='memphis2026-budget-v4';
+  var KEY='memphis2026-budget-v5';
   var boxes=[].slice.call(document.querySelectorAll('input[data-g]'));
   function fmt(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(boxes.filter(function(b){return b.checked;}).map(function(b){return b.id;}))); }catch(e){} }
