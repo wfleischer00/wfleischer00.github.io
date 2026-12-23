@@ -197,7 +197,8 @@
 
   <div class="day" id="g-mem">
     <div class="dayhead"><span class="date">Dec 20 – 23</span><span class="title">The Peabody, 3 nights</span><span class="lodge">booked</span></div>
-    <label class="opt booked on"><input type="checkbox" id="mem-booked" data-g="mem" data-mode="one" data-cost="1147.11" data-tva="0" data-short="The Peabody, Executive King (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">The Peabody, Executive Room, one king</span><span class="badge b-book">booked</span><span class="det">Booked Dec 3 for Dec 20–23: $1,105.26 prepaid ($888.30 room plus tax), and $41.85 more in local tax paid at the hotel.</span></span><span class="n">$1,147</span></label>
+    <label class="opt booked on"><input type="checkbox" id="mem-booked" data-g="mem" data-mode="one" data-cost="1147.11" data-tva="0" data-short="The Peabody, Executive King (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">The Peabody, Executive Room, one king</span><span class="badge b-book">booked</span><span class="det">Booked Dec 3 for Dec 20–23: $1,105.26 prepaid ($888.30 room plus tax), and the $41.85 hotel service fee ($13.95 a night), paid at checkout.</span></span><span class="n">$1,147</span></label>
+    <label class="opt booked on"><input type="checkbox" id="mem-park" data-g="mem" data-mode="many" data-cost="96.39" data-tva="0" data-short="Peabody parking, 3 nights" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Self-parking at the Peabody, 3 nights</span><span class="badge b-book">paid</span><span class="det">$28 a night plus tax, on the folio at checkout.</span></span><span class="n">$96</span></label>
   </div>
 
   <div class="day" id="g-tup">
@@ -208,7 +209,7 @@
   <div class="day" id="g-din">
     <div class="dayhead"><span class="date">Dec 20 – 26</span><span class="title">The booked-ahead dinners</span><span class="lodge">tick each</span></div>
     <div class="gintro">Estimates for two with wine, tax and tip.</div>
-    <label class="opt booked on"><input type="checkbox" id="din-cp" data-g="din" data-mode="many" data-cost="450" data-tva="0" data-short="Chez Philippe, Sun 6:30" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Chez Philippe, Sun 6:30</span><span class="badge b-book">booked</span><span class="badge b-est">est</span><span class="det">The Peabody's French dining room. Reserved for two; the bill is an estimate.</span></span><span class="n">$450</span></label>
+    <label class="opt booked on"><input type="checkbox" id="din-cp-paid" data-g="din" data-mode="many" data-cost="501.63" data-tva="0" data-short="Chez Philippe, Sun 6:30" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Chez Philippe, Sun 6:30</span><span class="badge b-book">paid</span><span class="det">The Peabody's French dining room. The actual bill, charged to the room.</span></span><span class="n">$502</span></label>
     <label class="opt booked on"><input type="checkbox" id="din-cm-b" data-g="din" data-mode="many" data-cost="250" data-tva="0" data-short="Catherine &amp; Mary's, Mon 6:15" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Catherine &amp; Mary's, Mon 6:15</span><span class="badge b-book">booked</span><span class="badge b-est">est</span><span class="det">Italian on South Main.</span></span><span class="n">$250</span></label>
     <label class="opt booked on"><input type="checkbox" id="din-fs-b" data-g="din" data-mode="many" data-cost="250" data-tva="0" data-short="Felicia Suzanne's, Tue 4:30" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Felicia Suzanne's, Tue 4:30</span><span class="badge b-book">booked</span><span class="badge b-est">est</span><span class="det">Southern cooking on South Main, before the show.</span></span><span class="n">$250</span></label>
     <label class="opt booked on"><input type="checkbox" id="din-wd-b" data-g="din" data-mode="many" data-cost="220" data-tva="0" data-short="Woody's, Wed" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Woody's, Wed 6:30</span><span class="badge b-book">booked</span><span class="badge b-est">est</span><span class="det">Tupelo steakhouse.</span></span><span class="n">$220</span></label>
@@ -248,7 +249,7 @@
   </div>
 <script>
 (function(){
-  var KEY='memphis2026-budget-v5';
+  var KEY='memphis2026-budget-v6';
   var boxes=[].slice.call(document.querySelectorAll('input[data-g]'));
   function fmt(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(boxes.filter(function(b){return b.checked;}).map(function(b){return b.id;}))); }catch(e){} }
