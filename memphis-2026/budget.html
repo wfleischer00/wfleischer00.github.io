@@ -184,7 +184,8 @@
 
   <div class="day" id="g-dfw">
     <div class="dayhead"><span class="date">Dec 20 &amp; 28</span><span class="title">DFW, home and back</span><span class="lodge">pick one</span></div>
-    <label class="opt on"><input type="checkbox" id="dfw-alto" data-g="dfw" data-mode="one" data-cost="170" data-tva="170" data-short="Alto both ways" data-rec="1" checked><span class="txt"><span class="lab">Alto both ways</span><span class="badge b-ch">CompHealth</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">About $75–95 each way from central Dallas, no surge. CompHealth reimburses rides to and from the airport.</span></span><span class="n">$170</span></label>
+    <label class="opt booked on"><input type="checkbox" id="dfw-uber-out" data-g="dfw" data-mode="many" data-cost="108.98" data-tva="108.98" data-short="Uber to DFW (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Uber to DFW, Sun morning</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">paid</span><span class="det">The ride out. The ride home on Monday is still to come.</span></span><span class="n">$109</span></label>
+    <label class="opt on"><input type="checkbox" id="dfw-alto" data-g="dfw" data-mode="one" data-cost="85" data-tva="85" data-short="Ride home from DFW" data-rec="1" checked><span class="txt"><span class="lab">Ride home from DFW, Mon</span><span class="badge b-ch">CompHealth</span><span class="badge b-rec">pick</span><span class="badge b-est">est</span><span class="det">About $75–95 by Alto or Uber, no surge. CompHealth reimburses rides to and from the airport.</span></span><span class="n">$170</span></label>
     <label class="opt"><input type="checkbox" id="dfw-park" data-g="dfw" data-mode="one" data-cost="288" data-tva="162" data-short="Terminal parking, 9 days"><span class="txt"><span class="lab">Drive and park in the terminal garage</span><span class="badge b-ch">CompHealth</span><span class="badge b-est">est</span><span class="det">$32 a day for 9 charged days (out Sunday morning, back Monday afternoon). CompHealth reimburses parking only up to the Express lot rate, about $18 a day.</span></span><span class="n">$288</span></label>
     <label class="opt"><input type="checkbox" id="dfw-valet" data-g="dfw" data-mode="one" data-cost="405" data-tva="162" data-short="DFW Valet, 9 days"><span class="txt"><span class="lab">Drive yourselves, DFW Valet</span><span class="badge b-ch">CompHealth</span><span class="badge b-est">est</span><span class="det">$45 a day for 9 charged days. Valet meets you at the departures curb at Terminal D and has the car waiting when you land; reserve ahead through DFW Valet. CompHealth reimburses parking only up to the Express lot rate, about $18 a day.</span></span><span class="n">$405</span></label>
   </div>
@@ -249,7 +250,7 @@
   </div>
 <script>
 (function(){
-  var KEY='memphis2026-budget-v6';
+  var KEY='memphis2026-budget-v7';
   var boxes=[].slice.call(document.querySelectorAll('input[data-g]'));
   function fmt(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(boxes.filter(function(b){return b.checked;}).map(function(b){return b.id;}))); }catch(e){} }
