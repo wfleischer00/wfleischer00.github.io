@@ -195,6 +195,7 @@
     <div class="gintro">Eight days, picked up and returned at Memphis airport, plus fuel for about 450 miles.</div>
     <label class="opt booked on"><input type="checkbox" id="car-avis-pr" data-g="car" data-mode="one" data-cost="630" data-tva="416.08" data-short="Avis standard SUV (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Avis standard SUV</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">booked</span><span class="det">Prepaid $569.72 with taxes and fees: pick up at MEM Sun 11:30 AM, return Mon Dec 28 10:00 AM, unlimited miles. Plus about $60 of fuel. CompHealth covers the car Wed–Mon only: 5 of the 8 rental days, $356.08, plus the fuel. Sun–Wed, $213.64, is yours.</span></span><span class="n">$630</span></label>
     <label class="opt booked on"><input type="checkbox" id="car-gas1" data-g="car" data-mode="many" data-cost="41.11" data-tva="41.11" data-short="Gas, Sun (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Gas in Tupelo, Sun</span><span class="badge b-book">paid</span><span class="det">Reimbursed by CompHealth.</span></span><span class="n">$41</span></label>
+    <label class="opt booked on"><input type="checkbox" id="car-gas2" data-g="car" data-mode="many" data-cost="15.55" data-tva="15.55" data-short="Gas, Mon (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Gas in Memphis before the return, Mon</span><span class="badge b-book">paid</span><span class="det">Reimbursed by CompHealth.</span></span><span class="n">$16</span></label>
   </div>
 
   <div class="day" id="g-mem">
@@ -252,7 +253,7 @@
   </div>
 <script>
 (function(){
-  var KEY='memphis2026-budget-v11';
+  var KEY='memphis2026-budget-v12';
   var boxes=[].slice.call(document.querySelectorAll('input[data-g]'));
   function fmt(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(boxes.filter(function(b){return b.checked;}).map(function(b){return b.id;}))); }catch(e){} }
