@@ -139,6 +139,23 @@
     display:flex;align-items:center;gap:12px;margin:30px 0 14px;}
   .sec::before,.sec::after{content:"";flex:1;border-top:1px solid var(--line);}
   @media(max-width:520px){.totalbar .btns{margin-left:0;}}
+  /* Phones: the summary becomes a list, so nothing runs off the card. Item, TVA and Total share a line and what's
+     selected takes a full line beneath. Each row borrows the table's columns (subgrid), so the amounts line up
+     down the page; the fixed widths are for a browser without subgrid. */
+  @media(max-width:600px){
+    .tblwrap:has(td.sel){overflow-x:visible;}
+    .btab:has(td.sel){display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;}
+    .btab:has(td.sel) :is(thead,tbody,tfoot){display:contents;}
+    .btab:has(td.sel) tr{display:grid;grid-column:1 / -1;grid-template-columns:minmax(0,1fr) 54px 64px;grid-template-columns:subgrid;column-gap:12px;
+      padding:9px 0 8px;border-bottom:1px solid var(--line);}
+    .btab:has(td.sel) :is(th,td){padding:0;border:none;}
+    .btab:has(td.sel) thead tr{padding:0 0 6px;border-bottom:2px solid var(--snow);}
+    .btab:has(td.sel) :is(th:nth-child(2),td.sel){grid-column:1 / -1;grid-row:2;}
+    .btab:has(td.sel) td.sel{margin-top:3px;}
+    .btab:has(td.sel) tbody tr:last-child{border-bottom:none;}
+    .btab:has(td.sel) tfoot tr{border-top:2px solid var(--snow);border-bottom:none;}
+    .btab:has(td.sel) tfoot td.sel{text-align:right;}
+  }
 </style>
 </head>
 <body>

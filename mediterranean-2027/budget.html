@@ -105,6 +105,29 @@
   .sec{font-family:Jost,Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--aegean);
     display:flex;align-items:center;gap:12px;margin:30px 0 14px;}
   .sec::before,.sec::after{content:"";flex:1;border-top:1px solid var(--line);}
+  /* Phones: the summary and the award-seat table become lists, so nothing runs off the card. */
+  @media(max-width:600px){
+    .tblwrap:has(th.n){overflow-x:visible;}
+    .btab:has(th.n),.btab:has(th.n) :is(thead,tbody,tfoot){display:block;}
+    .btab:has(th.n) tr{padding:9px 0 8px;border-bottom:1px solid var(--line);}
+    .btab:has(th.n) :is(th,td){padding:0;border:none;}
+    .btab:has(th.n) thead tr{padding:0 0 6px;border-bottom:2px solid var(--key);}
+    /* the summary: a piece and its price share a line; what's selected takes a full line beneath */
+    .btab:has(td.sel) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;}
+    .btab:has(td.sel) :is(th:nth-child(2),td.sel){grid-column:1 / -1;grid-row:2;}
+    .btab:has(td.sel) td.sel{margin-top:3px;}
+    .btab:has(td.sel) tr:has(td[colspan]){padding:0;border-bottom:none;}
+    .btab:has(td.sel) td[colspan]{grid-column:1 / -1;padding-bottom:8px;}
+    .btab:has(td.sel) tbody tr:last-child{border-bottom:none;}
+    .btab:has(td.sel) tfoot tr{border-top:2px solid var(--key);border-bottom:none;}
+    .btab:has(td.sel) tfoot td.sel{text-align:right;}
+    /* award seats: a route and its price share a line when both fit, or the price drops to the next line; what was there goes beneath */
+    .btab:has(td:not(.sel) + td.n) tr{display:flex;flex-wrap:wrap;column-gap:12px;}
+    .btab:has(td:not(.sel) + td.n) :is(th,td):first-child{flex:1 1 auto;}
+    .btab:has(td:not(.sel) + td.n) .n{margin-left:auto;white-space:normal;}
+    .btab:has(td:not(.sel) + td.n) :is(th,td):nth-child(2){order:1;flex:0 0 100%;}
+    .btab:has(td:not(.sel) + td.n) td:nth-child(2){margin-top:4px;}
+  }
 </style>
 </head>
 <body>

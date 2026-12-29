@@ -60,6 +60,22 @@
   .evt{color:var(--regalia);}
   footer{margin-top:26px;text-align:center;font-size:12.5px;color:var(--ink-soft);font-style:italic;}
   footer a{color:var(--federal);}
+  /* Phones: the three-column tables become lists, so nothing runs off the card. An item and its amount share a line
+     and the third column takes a full line beneath; the summary puts each label above its two amounts. */
+  @media(max-width:600px){
+    .tblwrap:has(th.n + th){overflow-x:visible;}
+    .btab:has(th.n + th),.btab:has(th.n + th) :is(thead,tbody,tfoot){display:block;}
+    .btab:has(th.n + th) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:9px 0 8px;border-bottom:1px solid var(--line);}
+    .btab:has(th.n + th) :is(th,td){padding:0;border:none;}
+    .btab:has(th.n + th) thead tr{padding:0 0 6px;border-bottom:2px solid var(--marble);}
+    .btab:has(th.n + th) tbody:has(+ tfoot) tr:last-child{border-bottom:none;}
+    .btab:has(th.n + th) tfoot tr{border-top:2px solid var(--marble);border-bottom:none;}
+    .btab:has(th.n + th) .n + :not(.n){grid-column:1 / -1;}
+    .btab:has(th.n + th) td.n + td:not(.n){margin-top:4px;}
+    .btab:has(th.n + th.n) tr > :first-child{grid-column:1 / -1;}
+    .btab:has(th.n + th.n) tr > .n:not(:last-child){text-align:left;white-space:normal;}
+    .btab:has(th.n + th.n) tr > td.n{margin-top:4px;}
+  }
 </style>
 </head>
 <body>
