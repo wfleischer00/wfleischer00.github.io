@@ -109,6 +109,7 @@
   .opt:last-of-type{border-bottom:none;}
   .opt:hover{background:#faf8f3;}
   .opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--neon);flex:none;cursor:pointer;}
+  .opt input:disabled{cursor:default;}
   .opt .txt{flex:1;min-width:0;}
   .opt .lab{font-weight:700;font-size:15px;}
   .opt .det{display:block;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:var(--ink-soft);margin-top:2px;}
@@ -140,6 +141,18 @@
   .totalbar .split b.p{color:var(--neon);}
   .b-ch{color:var(--river);border:1px solid var(--river);}
   @media(max-width:520px){.totalbar .btns{margin-left:0;}}
+  @media(max-width:600px){
+    .tblwrap{overflow-x:visible;}
+    table.btab,.btab thead,.btab tbody,.btab tfoot{display:block;}
+    .btab tr{display:grid;grid-template-columns:minmax(0,1fr) 86px 58px;column-gap:8px;padding:9px 0 8px;border-bottom:1px solid var(--line);}
+    .btab thead th,.btab tbody td,.btab tfoot td{padding:0;border:none;}
+    .btab thead tr{padding:0 0 6px;border-bottom:2px solid var(--rule);}
+    .btab thead th:nth-child(2){display:none;}
+    .btab td.sel{grid-column:1 / -1;grid-row:2;margin-top:3px;}
+    .btab tbody tr:last-child{border-bottom:none;}
+    .btab tfoot tr{border-top:2px solid var(--rule);border-bottom:none;}
+    .btab tfoot td.sel{text-align:right;}
+  }
 </style>
 </head>
 <body>
@@ -157,81 +170,79 @@
       </svg>
       <div class="kicker">Memphis, Tennessee &middot; Tupelo, Mississippi</div>
       <h1>Blue Christmas</h1>
-      <div class="sub">The budget: the options for each piece, and what the plan costs as ticked</div>
-      <div class="meta"><span class="chip"><b>Dec 20 – 28, 2026</b>&nbsp;· 8 nights</span><span class="chip"><b>The Peabody</b> · 3 nights</span><span class="chip"><b>Hotel Tupelo</b> · 5 nights</span><span class="chip"><b>Booked</b> · flights, car, both hotels</span></div>
+      <div class="sub">The budget: what the trip cost</div>
+      <div class="meta"><span class="chip"><b>Dec 20 – 28, 2026</b>&nbsp;· 8 nights</span><span class="chip"><b>The Peabody</b> · 3 nights</span><span class="chip"><b>Hotel Tupelo</b> · 5 nights</span></div>
       <nav class="nav"><a href="../" title="All trips">⌂ Trips</a><a href="index.html">Itinerary</a><a href="budget.html" class="active">Budget</a></nav>
     </header>
 
-  <div class="totalbar"><span class="lbl">Your selection</span><span class="amt" data-total>$0</span><span class="split">CompHealth reimburses <b data-tva-total>$0</b> · yours <b class="p" data-pers-total>$0</b></span><span class="btns"><button class="btn" id="btn-rec" type="button">Recommended</button><button class="btn" id="btn-clear" type="button">Booked only</button></span></div>
+  <div class="totalbar"><span class="lbl">Trip total</span><span class="amt" data-total>$0</span><span class="split">CompHealth reimburses <b data-tva-total>$0</b> · yours <b class="p" data-pers-total>$0</b></span></div>
 
   <div class="day">
-    <div class="dayhead"><span class="date">Summary</span><span class="title">The whole trip, by line</span><span class="lodge">tick options below to change it</span></div>
+    <div class="dayhead"><span class="date">Summary</span><span class="title">The whole trip, by line</span></div>
     <div class="tblwrap"><table class="btab">
-      <thead><tr><th>Item</th><th>Selected</th><th class="n">CompHealth</th><th class="n">Total</th></tr></thead>
-      <tbody><tr><td>Flights</td><td class="sel" data-sumsel="fly">—</td><td class="n" data-sumtva="fly">—</td><td class="n" data-sumamt="fly">—</td></tr><tr><td>DFW home and back</td><td class="sel" data-sumsel="dfw">—</td><td class="n" data-sumtva="dfw">—</td><td class="n" data-sumamt="dfw">—</td></tr><tr><td>Rental car</td><td class="sel" data-sumsel="car">—</td><td class="n" data-sumtva="car">—</td><td class="n" data-sumamt="car">—</td></tr><tr><td>The Peabody</td><td class="sel" data-sumsel="mem">—</td><td class="n" data-sumtva="mem">—</td><td class="n" data-sumamt="mem">—</td></tr><tr><td>Hotel Tupelo</td><td class="sel" data-sumsel="tup">—</td><td class="n" data-sumtva="tup">—</td><td class="n" data-sumamt="tup">—</td></tr><tr><td>Dinners out</td><td class="sel" data-sumsel="din">—</td><td class="n" data-sumtva="din">—</td><td class="n" data-sumamt="din">—</td></tr><tr><td>Graceland</td><td class="sel" data-sumsel="gl">—</td><td class="n" data-sumtva="gl">—</td><td class="n" data-sumamt="gl">—</td></tr><tr><td>Sun Studio and the show</td><td class="sel" data-sumsel="see">—</td><td class="n" data-sumtva="see">—</td><td class="n" data-sumamt="see">—</td></tr><tr><td>Breakfasts and lunches</td><td class="sel" data-sumsel="meals">—</td><td class="n" data-sumtva="meals">—</td><td class="n" data-sumamt="meals">—</td></tr></tbody>
+      <thead><tr><th>Item</th><th>Paid for</th><th class="n">CompHealth</th><th class="n">Total</th></tr></thead>
+      <tbody><tr><td>Flights</td><td class="sel" data-sumsel="fly">—</td><td class="n" data-sumtva="fly">—</td><td class="n" data-sumamt="fly">—</td></tr><tr><td>DFW home and back</td><td class="sel" data-sumsel="dfw">—</td><td class="n" data-sumtva="dfw">—</td><td class="n" data-sumamt="dfw">—</td></tr><tr><td>Rental car</td><td class="sel" data-sumsel="car">—</td><td class="n" data-sumtva="car">—</td><td class="n" data-sumamt="car">—</td></tr><tr><td>The Peabody</td><td class="sel" data-sumsel="mem">—</td><td class="n" data-sumtva="mem">—</td><td class="n" data-sumamt="mem">—</td></tr><tr><td>Hotel Tupelo</td><td class="sel" data-sumsel="tup">—</td><td class="n" data-sumtva="tup">—</td><td class="n" data-sumamt="tup">—</td></tr><tr><td>The four reserved dinners</td><td class="sel" data-sumsel="din">—</td><td class="n" data-sumtva="din">—</td><td class="n" data-sumamt="din">—</td></tr><tr><td>Graceland</td><td class="sel" data-sumsel="gl">—</td><td class="n" data-sumtva="gl">—</td><td class="n" data-sumamt="gl">—</td></tr><tr><td>Sights, the show and shopping</td><td class="sel" data-sumsel="see">—</td><td class="n" data-sumtva="see">—</td><td class="n" data-sumamt="see">—</td></tr><tr><td>Other meals and groceries</td><td class="sel" data-sumsel="meals">—</td><td class="n" data-sumtva="meals">—</td><td class="n" data-sumamt="meals">—</td></tr></tbody>
       <tfoot><tr><td>Total</td><td class="sel">yours <span data-pers-total>$0</span></td><td class="n" data-tva-total>$0</td><td class="n" data-total>$0</td></tr></tfoot>
     </table></div>
-    <div class="note">Prices are for both of you. <b>CompHealth</b> is what the locums agency reimburses for the Tupelo assignment: William's Main Cabin ticket, the rental car and its gas, getting to and from DFW, and the Hotel Tupelo nights from Wednesday on. The Memphis nights, the upgrade, Elissa's ticket and all meals are yours. <b>Booked</b> rows are locked in; the flights, the car and both hotels are booked. <b>Pick</b> marks the itinerary's plan, and <b>est</b> marks an estimate rather than a quoted price. Your ticks are saved in this browser only.</div>
+    <div class="note">Prices are for both of you. <b>CompHealth</b> is what the locums agency reimburses for the Tupelo assignment: William's Main Cabin ticket, the rental car and its gas, getting to and from DFW, and the Hotel Tupelo nights from Wednesday on. The Memphis nights, the upgrade, Elissa's ticket and all meals are yours. Every row is an actual amount, not an estimate. Amounts are rounded to the dollar, so a line can differ from its parts by $1.</div>
   </div>
 
   <div class="sec">What it cost</div>
 
   <div class="day" id="g-fly">
-    <div class="dayhead"><span class="date">Dec 20 &amp; 28</span><span class="title">Flights, DFW ⇄ Memphis</span><span class="lodge">booked</span></div>
+    <div class="dayhead"><span class="date">Dec 20 &amp; 28</span><span class="title">Flights, DFW ⇄ Memphis</span><span class="lodge">paid</span></div>
     <div class="gintro">American nonstops: out Sun 9:30 AM → 11:08 AM, home Mon 11:59 AM → 1:54 PM.</div>
-    <label class="opt booked on"><input type="checkbox" id="fly-booked" data-g="fly" data-mode="one" data-cost="2350.60" data-tva="862.80" data-short="First both ways (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">First both ways</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">booked</span><span class="det">William's Main Cabin ticket, $862.80 with taxes, upgraded to first both ways ($81 out, $165 home). Elissa's ticket, $974.80 with first class on the way out, plus $212 to upgrade the flight home and $55 for a checked bag. CompHealth reimburses William's ticket, not the upgrades.</span></span><span class="n">$2,351</span></label>
+    <label class="opt booked on"><input type="checkbox" id="fly-booked" data-g="fly" data-mode="one" data-cost="2350.60" data-tva="862.80" data-short="First both ways (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">First both ways</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">paid</span><span class="det">William's Main Cabin ticket, $862.80 with taxes, upgraded to first both ways ($81 out, $165 home). Elissa's ticket, $974.80 with first class on the way out, plus $212 to upgrade the flight home and $55 for a checked bag. CompHealth reimburses William's ticket, not the upgrades.</span></span><span class="n">$2,351</span></label>
   </div>
 
   <div class="day" id="g-dfw">
     <div class="dayhead"><span class="date">Dec 20 &amp; 28</span><span class="title">DFW, home and back</span><span class="lodge">paid</span></div>
     <label class="opt booked on"><input type="checkbox" id="dfw-uber-out" data-g="dfw" data-mode="many" data-cost="108.98" data-tva="108.98" data-short="Uber to DFW (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Uber to DFW, Sun morning</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">paid</span><span class="det">The ride out.</span></span><span class="n">$109</span></label>
     <label class="opt booked on"><input type="checkbox" id="dfw-uber-home" data-g="dfw" data-mode="many" data-cost="128.22" data-tva="128.22" data-short="Uber home (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Uber home from DFW, Mon afternoon</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">paid</span><span class="det">The ride home.</span></span><span class="n">$128</span></label>
-    <label class="opt"><input type="checkbox" id="dfw-park" data-g="dfw" data-mode="one" data-cost="288" data-tva="162" data-short="Terminal parking, 9 days"><span class="txt"><span class="lab">Drive and park in the terminal garage</span><span class="badge b-ch">CompHealth</span><span class="badge b-est">est</span><span class="det">$32 a day for 9 charged days (out Sunday morning, back Monday afternoon). CompHealth reimburses parking only up to the Express lot rate, about $18 a day.</span></span><span class="n">$288</span></label>
-    <label class="opt"><input type="checkbox" id="dfw-valet" data-g="dfw" data-mode="one" data-cost="405" data-tva="162" data-short="DFW Valet, 9 days"><span class="txt"><span class="lab">Drive yourselves, DFW Valet</span><span class="badge b-ch">CompHealth</span><span class="badge b-est">est</span><span class="det">$45 a day for 9 charged days. Valet meets you at the departures curb at Terminal D and has the car waiting when you land; reserve ahead through DFW Valet. CompHealth reimburses parking only up to the Express lot rate, about $18 a day.</span></span><span class="n">$405</span></label>
   </div>
 
   <div class="day" id="g-car">
-    <div class="dayhead"><span class="date">Dec 20 – 28</span><span class="title">Rental car, MEM to MEM</span><span class="lodge">booked</span></div>
-    <div class="gintro">Eight days, picked up and returned at Memphis airport, plus fuel for about 450 miles.</div>
-    <label class="opt booked on"><input type="checkbox" id="car-avis-pr" data-g="car" data-mode="one" data-cost="569.72" data-tva="356.08" data-short="Avis standard SUV (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Avis standard SUV</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">booked</span><span class="det">Prepaid $569.72 with taxes and fees: pick up at MEM Sun 11:30 AM, return Mon Dec 28 10:00 AM, unlimited miles. CompHealth covers the car Wed–Mon only: 5 of the 8 rental days, $356.08. Sun–Wed, $213.64, is yours. Fuel is the two fill-ups below.</span></span><span class="n">$570</span></label>
-    <label class="opt booked on"><input type="checkbox" id="car-gas1" data-g="car" data-mode="many" data-cost="41.11" data-tva="41.11" data-short="Gas, Sun (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Gas in Tupelo, Sun</span><span class="badge b-book">paid</span><span class="det">Reimbursed by CompHealth.</span></span><span class="n">$41</span></label>
-    <label class="opt booked on"><input type="checkbox" id="car-gas2" data-g="car" data-mode="many" data-cost="15.55" data-tva="15.55" data-short="Gas, Mon (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Gas in Memphis before the return, Mon</span><span class="badge b-book">paid</span><span class="det">Reimbursed by CompHealth.</span></span><span class="n">$16</span></label>
+    <div class="dayhead"><span class="date">Dec 20 – 28</span><span class="title">Rental car, MEM to MEM</span><span class="lodge">paid</span></div>
+    <div class="gintro">Eight days, picked up and returned at Memphis airport, plus two fill-ups.</div>
+    <label class="opt booked on"><input type="checkbox" id="car-avis-pr" data-g="car" data-mode="one" data-cost="569.72" data-tva="356.08" data-short="Avis standard SUV (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Avis standard SUV</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">paid</span><span class="det">Prepaid $569.72 with taxes and fees: Sun Dec 20 to Mon Dec 28, unlimited miles. CompHealth covers the car Wed–Mon only: 5 of the 8 rental days, $356.08. Sun–Wed, $213.64, is yours. Fuel is the two fill-ups below.</span></span><span class="n">$570</span></label>
+    <label class="opt booked on"><input type="checkbox" id="car-gas1" data-g="car" data-mode="many" data-cost="41.11" data-tva="41.11" data-short="Gas, Sun (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Gas in Tupelo, Sun</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">paid</span><span class="det">CompHealth reimburses this.</span></span><span class="n">$41</span></label>
+    <label class="opt booked on"><input type="checkbox" id="car-gas2" data-g="car" data-mode="many" data-cost="15.55" data-tva="15.55" data-short="Gas, Mon (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Gas in Memphis before the return, Mon</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">paid</span><span class="det">CompHealth reimburses this.</span></span><span class="n">$16</span></label>
   </div>
 
   <div class="day" id="g-mem">
-    <div class="dayhead"><span class="date">Dec 20 – 23</span><span class="title">The Peabody, 3 nights</span><span class="lodge">booked</span></div>
-    <label class="opt booked on"><input type="checkbox" id="mem-booked" data-g="mem" data-mode="one" data-cost="1147.11" data-tva="0" data-short="The Peabody, Executive King (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">The Peabody, Executive Room, one king</span><span class="badge b-book">booked</span><span class="det">Booked Dec 3 for Dec 20–23: $1,105.26 prepaid ($888.30 room plus tax), and the $41.85 hotel service fee ($13.95 a night), paid at checkout.</span></span><span class="n">$1,147</span></label>
-    <label class="opt booked on"><input type="checkbox" id="mem-park" data-g="mem" data-mode="many" data-cost="96.39" data-tva="0" data-short="Peabody parking, 3 nights" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Self-parking at the Peabody, 3 nights</span><span class="badge b-book">paid</span><span class="det">$28 a night plus tax, on the folio at checkout.</span></span><span class="n">$96</span></label>
+    <div class="dayhead"><span class="date">Dec 20 – 23</span><span class="title">The Peabody, 3 nights</span><span class="lodge">paid</span></div>
+    <label class="opt booked on"><input type="checkbox" id="mem-booked" data-g="mem" data-mode="one" data-cost="1147.11" data-tva="0" data-short="The Peabody, Executive King (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">The Peabody, Executive Room, one king</span><span class="badge b-book">paid</span><span class="det">Booked Dec 3 for Dec 20–23: $1,105.26 prepaid ($888.30 room plus tax), and the $41.85 hotel service fee ($13.95 a night), paid at checkout.</span></span><span class="n">$1,147</span></label>
+    <label class="opt booked on"><input type="checkbox" id="mem-park" data-g="mem" data-mode="many" data-cost="96.39" data-tva="0" data-short="Peabody parking, 3 nights (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Self-parking at the Peabody, 3 nights</span><span class="badge b-book">paid</span><span class="det">$28 a night plus tax, on the folio at checkout.</span></span><span class="n">$96</span></label>
     <label class="opt booked on"><input type="checkbox" id="mem-extra" data-g="mem" data-mode="many" data-cost="77.24" data-tva="0" data-short="Peabody extras (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Peabody extras, Sun</span><span class="badge b-book">paid</span><span class="det">A charge outside the room bill.</span></span><span class="n">$77</span></label>
     <label class="opt booked on"><input type="checkbox" id="mem-uber" data-g="mem" data-mode="many" data-cost="29.00" data-tva="0" data-short="Ubers around Memphis (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Ubers around Memphis, Mon and Tue</span><span class="badge b-book">paid</span><span class="det"></span></span><span class="n">$29</span></label>
   </div>
 
   <div class="day" id="g-tup">
-    <div class="dayhead"><span class="date">Dec 23 – 28</span><span class="title">Tupelo, 5 nights</span><span class="lodge">booked</span></div>
-        <label class="opt booked on"><input type="checkbox" id="tup-booked" data-g="tup" data-mode="one" data-cost="1689.91" data-tva="1115.00" data-short="Hotel Tupelo, 5 nights (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Hotel Tupelo, 5 nights</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">booked</span><span class="det">A suite. CompHealth pays the standard king rate, $1,115 with tax; the suite difference is yours.</span></span><span class="n">$1,690</span></label>
+    <div class="dayhead"><span class="date">Dec 23 – 28</span><span class="title">Tupelo, 5 nights</span><span class="lodge">paid</span></div>
+        <label class="opt booked on"><input type="checkbox" id="tup-booked" data-g="tup" data-mode="one" data-cost="1689.91" data-tva="1115.00" data-short="Hotel Tupelo, 5 nights (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Hotel Tupelo, 5 nights</span><span class="badge b-ch">CompHealth</span><span class="badge b-book">paid</span><span class="det">A suite. CompHealth pays the standard king rate, $1,115 with tax; the suite difference is yours.</span></span><span class="n">$1,690</span></label>
   </div>
 
   <div class="day" id="g-din">
-    <div class="dayhead"><span class="date">Dec 20 – 26</span><span class="title">The booked-ahead dinners</span><span class="lodge">tick each</span></div>
-    <div class="gintro">Estimates for two with wine, tax and tip.</div>
-    <label class="opt booked on"><input type="checkbox" id="din-cp-paid" data-g="din" data-mode="many" data-cost="501.63" data-tva="0" data-short="Chez Philippe, Sun 6:30" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Chez Philippe, Sun 6:30</span><span class="badge b-book">paid</span><span class="det">The Peabody's French dining room. The actual bill, charged to the room.</span></span><span class="n">$502</span></label>
-    <label class="opt booked on"><input type="checkbox" id="din-cm-paid" data-g="din" data-mode="many" data-cost="166.09" data-tva="0" data-short="Catherine &amp; Mary's, Mon 6:15" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Catherine &amp; Mary's, Mon 6:15</span><span class="badge b-book">paid</span><span class="det">The actual bill.</span></span><span class="n">$166</span></label>
-    <label class="opt booked on"><input type="checkbox" id="din-fs-paid" data-g="din" data-mode="many" data-cost="274.12" data-tva="0" data-short="Felicia Suzanne's, Tue 4:30" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Felicia Suzanne's, Tue 4:30</span><span class="badge b-book">paid</span><span class="det">The actual bill.</span></span><span class="n">$274</span></label>
-    <label class="opt booked on"><input type="checkbox" id="din-wd-paid" data-g="din" data-mode="many" data-cost="176.90" data-tva="0" data-short="Woody's, Wed (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Woody's, Wed 6:30</span><span class="badge b-book">paid</span><span class="det">The actual bill.</span></span><span class="n">$177</span></label>
+    <div class="dayhead"><span class="date">Dec 20 – 23</span><span class="title">The four reserved dinners</span><span class="lodge">paid</span></div>
+    <div class="gintro">For two, with tax and tip.</div>
+    <label class="opt booked on"><input type="checkbox" id="din-cp-paid" data-g="din" data-mode="many" data-cost="501.63" data-tva="0" data-short="Chez Philippe, Sun (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Chez Philippe, Sun</span><span class="badge b-book">paid</span><span class="det">The Peabody's French dining room. The actual bill, charged to the room.</span></span><span class="n">$502</span></label>
+    <label class="opt booked on"><input type="checkbox" id="din-cm-paid" data-g="din" data-mode="many" data-cost="166.09" data-tva="0" data-short="Catherine &amp; Mary's, Mon (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Catherine &amp; Mary's, Mon</span><span class="badge b-book">paid</span><span class="det">The actual bill.</span></span><span class="n">$166</span></label>
+    <label class="opt booked on"><input type="checkbox" id="din-fs-paid" data-g="din" data-mode="many" data-cost="274.12" data-tva="0" data-short="Felicia Suzanne's, Tue (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Felicia Suzanne's, Tue</span><span class="badge b-book">paid</span><span class="det">The actual bill.</span></span><span class="n">$274</span></label>
+    <label class="opt booked on"><input type="checkbox" id="din-wd-paid" data-g="din" data-mode="many" data-cost="176.90" data-tva="0" data-short="Woody's, Wed (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Woody's, Wed</span><span class="badge b-book">paid</span><span class="det">The actual bill.</span></span><span class="n">$177</span></label>
   </div>
 
 
   <div class="day" id="g-gl">
-    <div class="dayhead"><span class="date">Mon Dec 21</span><span class="title">Graceland</span><span class="lodge">booked</span></div>
-    <label class="opt booked on"><input type="checkbox" id="gl-booked" data-g="gl" data-mode="one" data-cost="183" data-tva="0" data-short="Elvis Experience for two (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Elvis Experience for two, Mon 10:00 AM</span><span class="badge b-book">booked</span><span class="det">$85 each, self-guided: the mansion, the museum complex and the planes. Plus $10 parking and a $3 fee.</span></span><span class="n">$183</span></label>
+    <div class="dayhead"><span class="date">Mon Dec 21</span><span class="title">Graceland</span><span class="lodge">paid</span></div>
+    <label class="opt booked on"><input type="checkbox" id="gl-booked" data-g="gl" data-mode="one" data-cost="183" data-tva="0" data-short="Elvis Experience for two (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Elvis Experience for two, Mon 10:00 AM</span><span class="badge b-book">paid</span><span class="det">$85 each, self-guided: the mansion, the museum complex and the planes. Plus $10 parking and a $3 fee.</span></span><span class="n">$183</span></label>
   </div>
 
   <div class="day" id="g-see">
-    <div class="dayhead"><span class="date">Dec 20 – 27</span><span class="title">Sun Studio, the show and shopping</span><span class="lodge">paid</span></div>
+    <div class="dayhead"><span class="date">Dec 21 – 26</span><span class="title">Sights, the show and shopping</span><span class="lodge">paid</span></div>
     <div class="gintro">What you actually spent.</div>
     <label class="opt booked on"><input type="checkbox" id="see-sun" data-g="see" data-mode="many" data-cost="40.00" data-tva="0" data-short="Sun Studio, Tue (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Sun Studio tour for two, Tue</span><span class="badge b-book">paid</span><span class="det">The actual cost.</span></span><span class="n">$40</span></label>
     <label class="opt booked on"><input type="checkbox" id="see-bp" data-g="see" data-mode="many" data-cost="41.50" data-tva="0" data-short="Elvis Birthplace (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">The Elvis Birthplace, Sat</span><span class="badge b-book">paid</span><span class="det">The actual cost.</span></span><span class="n">$42</span></label>
-    <label class="opt booked on"><input type="checkbox" id="show-booked" data-g="see" data-mode="many" data-cost="206.56" data-tva="0" data-short="Christmas show at the Orpheum (booked)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Drew &amp; Ellie Holcomb's Christmas show, two seats</span><span class="badge b-book">booked</span><span class="det">The Orpheum, Tue Dec 22, 7:30. Orchestra Right, row CC: $99 each plus $8.56 tax.</span></span><span class="n">$207</span></label>
+    <label class="opt booked on"><input type="checkbox" id="show-booked" data-g="see" data-mode="many" data-cost="206.56" data-tva="0" data-short="Christmas show at the Orpheum (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Drew &amp; Ellie Holcomb's Christmas show, two seats</span><span class="badge b-book">paid</span><span class="det">The Orpheum, Tue Dec 22, 7:30. Orchestra Right, row CC: $99 each plus $8.56 tax.</span></span><span class="n">$207</span></label>
     <label class="opt booked on"><input type="checkbox" id="see-glshop" data-g="see" data-mode="many" data-cost="86.99" data-tva="0" data-short="Graceland shops (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Souvenirs at Graceland, Mon</span><span class="badge b-book">paid</span><span class="det">From the shops at Elvis Presley's Memphis.</span></span><span class="n">$87</span></label>
     <label class="opt booked on"><input type="checkbox" id="see-bass" data-g="see" data-mode="many" data-cost="92.84" data-tva="0" data-short="Bass Pro at the Pyramid (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Bass Pro Shops at the Pyramid, Mon and Tue</span><span class="badge b-book">paid</span><span class="det">Two visits.</span></span><span class="n">$93</span></label>
     <label class="opt booked on"><input type="checkbox" id="see-sweets" data-g="see" data-mode="many" data-cost="11.96" data-tva="0" data-short="Beale Sweets (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Beale Sweets Sugar Shack, Mon</span><span class="badge b-book">paid</span><span class="det"></span></span><span class="n">$12</span></label>
@@ -240,7 +251,7 @@
   </div>
 
   <div class="day" id="g-meals">
-    <div class="dayhead"><span class="date">Dec 20 – 28</span><span class="title">Breakfasts and lunches</span><span class="lodge">paid</span></div>
+    <div class="dayhead"><span class="date">Dec 20 – 28</span><span class="title">Other meals and groceries</span><span class="lodge">paid</span></div>
     <label class="opt booked on"><input type="checkbox" id="meals-dfw" data-g="meals" data-mode="many" data-cost="8.37" data-tva="0" data-short="Snacks at DFW (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Snacks at DFW, Sun morning</span><span class="badge b-book">paid</span><span class="det"></span></span><span class="n">$8</span></label>
     <label class="opt booked on"><input type="checkbox" id="meals-peab" data-g="meals" data-mode="many" data-cost="220.90" data-tva="0" data-short="Peabody breakfasts and Sunday lunch (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Peabody breakfasts and Sunday's lunch in the lobby</span><span class="badge b-book">paid</span><span class="det">From the hotel bill.</span></span><span class="n">$221</span></label>
     <label class="opt booked on"><input type="checkbox" id="meals-kc" data-g="meals" data-mode="many" data-cost="66.53" data-tva="0" data-short="Kooky Canuck, Tue (paid)" data-rec="1" data-booked="1" checked disabled><span class="txt"><span class="lab">Lunch at Kooky Canuck, Tue</span><span class="badge b-book">paid</span><span class="det"></span></span><span class="n">$67</span></label>
@@ -252,7 +263,7 @@
 
   <div class="bookend">Back to the plan — <a class="evt" href="index.html">the itinerary →</a></div>
 
-  <footer>Graceland and Sun Studio prices from their own sites · everything marked est is a researched estimate · <a href="../">← All trips</a></footer>
+  <footer>Amounts are actuals, not estimates · <a href="../">← All trips</a></footer>
   </div>
 <script>
 (function(){
